@@ -2336,7 +2336,7 @@ Use factory mocks for fixtures</code></div>
       "type": "stdio",
       "command": "npx",
       "args": ["-y",
-        "@microsoft/mcp-server-playwright"]
+        "@playwright/mcp"]
     }
   }
 }</code></div>
@@ -4280,7 +4280,7 @@ Example: validateEmail("invalid") → false</code></div>
       <div class="use-cases">
         <div class="uc-title">Use Cases</div>
         <div class="use-case"><strong>Compliance review</strong> — point stakeholders to the Trust Center FAQ for SOC 2, GDPR, and data handling evidence</div>
-        <div class="use-case"><strong>Reduce IP risk</strong> — enable public code filter + content exclusion for proprietary algorithms → dual protection</div>
+        <div class="use-case"><strong>Reduce IP risk</strong> — combine public code filtering and content exclusion with access controls; neither is a complete security boundary.</div>
       </div>
       <div class="sources">
         <span class="src-title">📚 Sources:</span>
@@ -4377,7 +4377,7 @@ Example: validateEmail("invalid") → false</code></div>
             <tr><td><strong>Coding agent</strong></td><td>Enable cloud agent + 3rd-party</td></tr>
             <tr><td><strong>Editor preview</strong></td><td>Opt in to preview features</td></tr>
             <tr><td><strong>Public code filter</strong></td><td>Block public code matches</td></tr>
-            <tr><td><strong>Content exclusion</strong></td><td>Exclude files/repos from AI</td></tr>
+            <tr><td><strong>Content exclusion</strong></td><td>Limit file context on supported surfaces; see Section 18 for limitations.</td></tr>
             <tr><td><strong>Web search</strong></td><td>Allow Copilot Chat to use Bing</td></tr>
             <tr><td><strong>MCP / BYOK</strong></td><td>Control external tools and custom models</td></tr>
             <tr><td><strong>Agent Apps / Memory</strong></td><td>Enable separate agent and memory policies</td></tr>
