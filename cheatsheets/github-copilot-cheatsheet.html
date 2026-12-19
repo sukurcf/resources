@@ -823,7 +823,7 @@
             <li><strong>Context gathering</strong> — workspace files, open tabs, selections, instructions</li>
             <li><strong>Pre-model filters</strong> — responsible AI, content exclusion</li>
             <li><strong>Proxy service</strong> — routes to chosen model, applies policies</li>
-            <li><strong>AI model</strong> — user picks model or auto-select (10% discount)</li>
+            <li><strong>AI model</strong> — user picks model or uses a routing mode such as Auto or Fusion</li>
             <li><strong>Post-model filters</strong> — duplicate code detection, safety checks</li>
           </ul>
         </div>
@@ -1566,7 +1566,7 @@ ext install GitHub.copilot-chat</code></div>
             <tr><td><strong>Retirements</strong></td><td>Models are added and retired often. Check the supported-models page for the current list before you pin a model in a policy, agent file, or script.</td></tr>
             <tr><td><strong>Price basis</strong></td><td>The pricing page lists a rate per 1M tokens for input, cached input, cache write (some models), and output. Some models have separate long-context rates.</td></tr>
             <tr><td><strong>Promotions</strong></td><td>Promotional rates can apply for a limited time. The pricing page shows the end date.</td></tr>
-            <tr><td><strong>Copilot Fusion</strong></td><td>Selectable on github.com, Visual Studio, and the GitHub Mobile beta. Production mobile support was announced as coming. Check the changelog for current availability.</td></tr>
+            <tr><td><strong>Copilot Fusion</strong></td><td>Available in VS Code, Visual Studio, Copilot CLI, the GitHub Copilot app, JetBrains IDEs, Copilot on GitHub and GitHub Mobile, and Copilot cloud environments. Through 31 December 2026, paid plans receive a 30% model-cost promotion, subject to terms.</td></tr>
             <tr><td><strong>Code review</strong></td><td>Code review lists its own rates by effort level (Lite, Balanced, Max). It does not use the model picker.</td></tr>
           </table>
           <div class="callout callout-warn"><strong>No fixed prices here:</strong> This sheet does not copy per-model prices, because they change. Use the official pages for exact rates: <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing" target="_blank" style="color: var(--accent-salmon);">Models and pricing</a> and <a href="https://docs.github.com/en/copilot/reference/ai-models/supported-models" target="_blank" style="color: var(--accent-salmon);">Supported models</a>.</div>
@@ -1581,7 +1581,7 @@ ext install GitHub.copilot-chat</code></div>
           </table>
           <div class="callout callout-info">Plan prices and included credit amounts change. Use the <a href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" style="color: var(--accent-salmon);">plans page</a> for current numbers.</div>
           <div class="callout callout-tip" style="margin-top: 6px;">
-            <strong>💡</strong> Paid plans receive a <strong>10% discount</strong> when Auto model selection is used in Chat, CLI, the Copilot app, or cloud agent. 1 AI credit = $0.01 USD.
+            <strong>💡</strong> 1 AI credit = $0.01 USD. Through 31 December 2026, paid plans receive a <strong>30% <a href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" style="color: var(--accent-salmon);">Copilot Fusion</a> model-cost promotion</strong>; automatic Adaptive code reviews receive a separate 30% promotion, subject to terms.
           </div>
           <div class="callout callout-warn">
             <strong>⚠️</strong> Code completions &amp; NES are <strong>not billed in AI credits</strong> and are unlimited on paid plans. Chat, CLI, cloud agent, Spaces, third-party agents, and code review use usage-based billing; cloud agent and code review can also consume GitHub Actions minutes.
@@ -1713,6 +1713,7 @@ ext install GitHub.copilot-chat</code></div>
         <li><code class="inline">applyTo</code> in the frontmatter holds comma-separated glob patterns</li>
         <li><code class="inline">excludeAgent: "code-review"</code> or <code class="inline">"cloud-agent"</code> keeps a file away from that agent</li>
         <li>Without <code class="inline">excludeAgent</code>, both code review and cloud agent use the file</li>
+        <li>Copilot CLI ignores path instructions marked <code class="inline">excludeAgent: "cloud-agent"</code></li>
         <li>Support for each file type differs by client; check the instructions docs for your client</li>
       </ul>
       <div class="use-cases">
@@ -1723,7 +1724,7 @@ ext install GitHub.copilot-chat</code></div>
       <div class="sources">
         <span class="src-title">📚 Sources:</span>
         <a href="https://code.visualstudio.com/docs/agent-customization/custom-instructions" target="_blank">VS Code Docs — Custom Instructions</a> &middot;
-        <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/add-custom-instructions" target="_blank">CLI custom instructions</a>
+        <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-custom-instructions" target="_blank">CLI custom instructions</a>
       </div>
     </div>
   </div>
@@ -2738,7 +2739,7 @@ Use factory mocks for fixtures</code></div>
             <tr><td><code>/login</code></td><td>Authenticate with GitHub</td></tr>
             <tr><td><code>/feedback</code></td><td>Submit feedback, bugs, features</td></tr>
             <tr><td><code>/allow-all</code></td><td>Allow all tools, paths, and URLs this session</td></tr>
-            <tr><td><code>/limits</code></td><td>Set a per-response AI-credit limit (also <code>--max-ai-credits</code>)</td></tr>
+            <tr><td><code>/limits</code></td><td>Set or remove a soft AI-credit limit for the whole interactive session (minimum 30 credits; also <code>--max-ai-credits</code> for programmatic runs)</td></tr>
             <tr><td><code>/every</code> [INTERVAL] PROMPT</td><td>Recurring schedule (e.g. <code>/every 1h run tests</code>). Bare <code>/every</code> opens the schedule manager (view or remove). Schedules belong to the session. May need experimental mode.</td></tr>
             <tr><td><code>/after</code> [DELAY PROMPT]</td><td>One-shot schedule after a delay. Bare <code>/after</code> opens the schedule manager.</td></tr>
             <tr><td><code>/sandbox</code></td><td><code>status</code> and <code>policy</code> are read-only. <code>config</code>, <code>enable</code>, <code>disable</code> run after the current turn ends. A managed policy can forbid <code>disable</code>.</td></tr>
@@ -2768,7 +2769,7 @@ Use factory mocks for fixtures</code></div>
           <div class="kv-row"><span class="kv-key">--cloud</span><span class="kv-desc">Run in cloud sandbox</span></div>
           <div class="kv-row"><span class="kv-key">--yolo</span><span class="kv-desc">Allow all permissions (alias for --allow-all)</span></div>
           <div class="kv-row"><span class="kv-key">--autopilot</span><span class="kv-desc">Continue autonomously until complete</span></div>
-          <div class="kv-row"><span class="kv-key">--max-ai-credits</span><span class="kv-desc">Set a soft per-response credit limit</span></div>
+          <div class="kv-row"><span class="kv-key">--max-ai-credits</span><span class="kv-desc">Set a soft credit limit for the duration of a programmatic run; use <code>/limits</code> for an interactive session limit</span></div>
           <div class="kv-row"><span class="kv-key">--max-autopilot-continues</span><span class="kv-desc">Limit autopilot continuation steps</span></div>
           <div class="kv-row"><span class="kv-key">--remote</span><span class="kv-desc">Enable remote steering/export</span></div>
           <div class="kv-row"><span class="kv-key">--acp</span><span class="kv-desc">Run as an Agent Client Protocol server</span></div>
@@ -2792,7 +2793,8 @@ Use factory mocks for fixtures</code></div>
         <span class="src-title">📚 Sources:</span>
         <a href="https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli" target="_blank">GitHub Docs — Copilot CLI</a> &middot;
         <a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference" target="_blank">CLI Command Reference</a> &middot;
-        <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli" target="_blank">CLI Installation</a>
+        <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli" target="_blank">CLI Installation</a> &middot;
+        <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit" target="_blank">CLI AI-credit session limits</a>
       </div>
     </div>
   </div>
@@ -5548,7 +5550,7 @@ by report type; use the current API reference rather than hardcoding this exampl
             <li>Individual plans have Memory on by default; Business and Enterprise administrators must enable the policy before users can opt out.</li>
             <li>Repository facts are usable only in the repository where they were learned and can be reviewed or deleted by repository owners.</li>
             <li>Users can view and delete their own preferences. Business and Enterprise administrators can manage organization-owned preferences.</li>
-            <li>An unused entry is automatically deleted after <strong>28 days</strong>; successful validation and use can reset the timer.</li>
+            <li>The default expiry is <strong>90 days</strong> without reinforcement. Enterprise and organization owners can configure repository-fact retention from 7–180 days; user preferences use the fixed default retention period.</li>
           </ul>
         </div>
       </div>
@@ -5559,7 +5561,7 @@ by report type; use the current API reference rather than hardcoding this exampl
       </div>
       <div class="sources">
         <span class="src-title">📚 Sources:</span>
-        <a href="https://docs.github.com/en/copilot/concepts/agents/copilot-memory" target="_blank">GitHub Docs — Copilot Memory</a> &middot;
+        <a href="https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory" target="_blank">GitHub Docs — Copilot Memory</a> &middot;
         <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/copilot-memory/manage-for-yourself" target="_blank">Manage Memory for yourself</a>
       </div>
     </div>
@@ -5709,7 +5711,7 @@ by report type; use the current API reference rather than hardcoding this exampl
             <tr><th>Control</th><th>Current behavior</th></tr>
             <tr><td><strong>Model</strong></td><td>Model switching is not supported. Code review uses a purpose-built model and prompt mix; Copilot Chat model policy does not control it.</td></tr>
             <tr><td><strong>Effort</strong></td><td><strong>Lite</strong>: fast, targeted feedback. <strong>Balanced</strong> (default): deeper analysis, more AI credits. <strong>Max</strong> <span class="tag tag-purple">Public Preview</span>: several independent review agents across models from different providers, plus an aggregation agent; slower and uses more AI credits. <strong>Adaptive</strong> <span class="tag tag-purple">Public Preview</span>: Copilot picks Lite, Balanced, or Max for each pull request by complexity and risk, and shows the level it chose. Set per pull request from the Reviewers bar, or as a default in personal, repository, organization, or enterprise settings. Admins can set a maximum effort level.</td></tr>
-            <tr><td><strong>Review status</strong></td><td>Copilot leaves Comment reviews by default, and they do not count toward required approvals. <strong>Approvals</strong> (generally available, off by default): admins enable them at enterprise, organization, or repository level, and repository admins choose the file paths Copilot may approve. An approval counts toward required approvals and is dismissed when new commits are pushed. Each review includes an approval assessment in the overview comment.</td></tr>
+            <tr><td><strong>Review status</strong></td><td>Copilot leaves Comment reviews by default. <strong>Copilot approvals</strong> are generally available and off by default. Admins enable approvals separately from the switch that allows Copilot approvals to count toward merge requirements. Repository admins can limit approval permission with optional path filters. New commits dismiss an approval. Each review includes an approval assessment in the overview comment.</td></tr>
             <tr><td><strong>Merge settings</strong></td><td>Branch protection and required-approval rules still apply. For hands-off follow-up on blockers, see <strong>Agent Merge</strong> in Section 14. Keep a human reviewer in the approval path.</td></tr>
             <tr><td><strong>Preview caveats</strong></td><td>Max, Adaptive, secret detection, and cross-repository context are in public preview. They can change, and availability can differ by plan and policy.</td></tr>
             <tr><td><strong>Automatic review</strong></td><td>Repositories can review new pull requests, new pushes, and optionally draft pull requests.</td></tr>
@@ -5734,7 +5736,8 @@ by report type; use the current API reference rather than hardcoding this exampl
       <div class="sources">
         <span class="src-title">📚 Sources:</span>
         <a href="https://docs.github.com/en/copilot/concepts/agents/code-review" target="_blank">GitHub Docs — About Copilot code review</a> &middot;
-        <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review" target="_blank">Use Copilot code review</a>
+        <a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review" target="_blank">Use Copilot code review</a> &middot;
+        <a href="https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review" target="_blank">Configure Copilot code review</a>
       </div>
     </div>
   </div>
@@ -5901,9 +5904,9 @@ by report type; use the current API reference rather than hardcoding this exampl
         <div style="flex: 1;">
           <div class="mini-heading">Individual Controls</div>
           <ul class="dot-list">
-            <li>Paid plans receive a 10% model-cost discount when using Auto model selection in Copilot Chat, CLI, the GitHub Copilot app, or cloud agent.</li>
+            <li>Through 31 December 2026, paid plans receive a 30% Copilot Fusion model-cost promotion. Automatic Adaptive code reviews have a separate 30% promotion through that date, subject to terms.</li>
             <li>Use lighter models for simple edits and higher-capability models for complex reasoning. Long context and higher reasoning use more credits.</li>
-            <li>Copilot CLI supports a per-response soft limit with <code class="inline">--max-ai-credits</code> or <code class="inline">/limits set max-ai-credits VALUE</code>.</li>
+            <li>Copilot CLI soft limits span the interactive session or programmatic run; interactive <code class="inline">/limits set max-ai-credits VALUE</code> and <code class="inline">--max-ai-credits</code> require at least 30 credits. Usage can slightly exceed a limit before the response or run stops.</li>
             <li>Included credits reset monthly and do not carry over. Additional usage requires a budget and can be capped.</li>
             <li>Individual user budgets can have an expiration date (since 1 Sep 2026); budget increase requests are generally available (since 16 Sep 2026).</li>
           </ul>
