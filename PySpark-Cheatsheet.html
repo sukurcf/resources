@@ -124,7 +124,7 @@ main{min-width:0;padding:32px 44px 90px}
 .sw{flex:none;width:24px;height:24px;border-radius:6px;background:var(--cb);border:3px solid var(--c);margin-top:2px}
 .lg-item b{display:block;font-size:16.5px}
 .lg-item span{font-size:15px;color:var(--muted)}
-.howto{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.howto{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .howto div{padding:12px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);font-size:16px}
 .howto b{display:block;margin-bottom:2px}
 
@@ -329,6 +329,49 @@ footer.src-list{margin-top:50px;padding-top:20px;border-top:1px solid var(--bord
 footer.src-list h2{font-size:22px;color:var(--fg);margin:0 0 10px}
 footer.src-list ul{columns:2;column-gap:30px;padding-left:20px;margin:0}
 
+/* Step animations */
+.anim-steps{margin:14px 0 0;padding-left:22px;font-size:16px}
+.anim-on .anim-steps{display:none}
+.anim-on [data-in],.anim-on [data-out]{transition:opacity .5s ease var(--od,0s)}
+.anim-on [data-m]{transition:transform 1.1s cubic-bezier(.45,0,.2,1) var(--dl,0s),opacity .5s ease var(--od,0s)}
+.anim-on .a-hide{opacity:0!important;transition-delay:0s!important}
+.anim-on [data-c] rect,.anim-on rect[data-c],.anim-on [data-c] circle,.anim-on circle[data-c],.anim-on text[data-c],.anim-on path[data-c]{transition:fill .4s ease var(--cd,0s),stroke .4s ease var(--cd,0s),opacity .4s ease var(--cd,0s)}
+svg.d .a-dim{opacity:.25}
+svg.d .a-run{animation:apulse 1s ease-in-out infinite}
+@keyframes apulse{50%{opacity:.5}}
+svg.d .a-flow{stroke-dasharray:8 6;animation:dash 1s linear infinite}
+svg.d .a-cur rect,svg.d rect.a-cur{stroke-width:3.5}
+svg.d .a-cur text{font-weight:700}
+svg.d .a-done rect,svg.d rect.a-done{opacity:.55}
+svg.d .a-ok rect,svg.d rect.a-ok{fill:var(--green-bg);stroke:var(--green)}
+svg.d .a-no rect,svg.d rect.a-no{fill:var(--red-bg);stroke:var(--red);stroke-dasharray:5 4}
+svg.d .a-no text{fill:var(--muted)}
+svg.d .a-red{fill:var(--red)} svg.d .a-orange{fill:var(--orange)} svg.d .a-blue{fill:var(--blue)} svg.d .a-green{fill:var(--green)} svg.d .a-gray{fill:var(--muted)}
+svg.d rect.a-bxgreen{fill:var(--green-bg);stroke:var(--green)} svg.d rect.a-bxblue{fill:var(--blue-bg);stroke:var(--blue)} svg.d rect.a-bxgray{fill:var(--bg3);stroke:var(--border-strong)} svg.d rect.a-bxpurple{fill:var(--purple-bg);stroke:var(--purple)} svg.d rect.a-bxorange{fill:var(--orange-bg);stroke:var(--orange)} svg.d rect.a-bxred{fill:var(--red-bg);stroke:var(--red)} svg.d rect.a-bxyellow{fill:var(--yellow-bg);stroke:var(--yellow)}
+.anim-on .a-bar{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.6s ease var(--dl,0s)}
+.anim-on .a-bar.a-full{transform:scaleX(1)}
+.anim-ui{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.anim-cap{display:grid;background:var(--bg);border:1px solid var(--border);border-left:5px solid var(--blue);border-radius:10px}
+.anim-cap>div{grid-area:1/1;visibility:hidden;display:flex;gap:12px;align-items:flex-start;padding:12px 16px;font-size:17.5px;line-height:1.5}
+.anim-cap>div.cur{visibility:visible}
+.anim-cap .n{flex:none;min-width:30px;height:30px;padding:0 8px;border-radius:15px;background:var(--emph-blue);color:#fff;font:700 15px/30px var(--sans);text-align:center}
+.anim-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.anim-ctl .btn{height:36px;padding:0 12px}
+.anim-ctl .btn.play{min-width:112px;justify-content:center}
+.anim-dots{display:flex;gap:6px;flex-wrap:wrap;margin-left:4px}
+.anim-dots button{width:30px;height:30px;border-radius:15px;border:1px solid var(--border-strong);background:var(--bg);color:var(--muted);font:600 13.5px var(--sans);cursor:pointer;padding:0}
+.anim-dots button.seen{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.anim-dots button[aria-current=step]{background:var(--emph-blue);border-color:var(--emph-blue);color:#fff}
+.anim-prog{flex:1 1 120px;min-width:80px;height:6px;border-radius:3px;background:var(--bg3);overflow:hidden}
+.anim-prog i{display:block;height:100%;width:0;background:var(--blue)}
+@keyframes aprog{from{width:0}to{width:100%}}
+.anim-on .pk{opacity:0}
+.anim-on .pk.a-trip{animation:trip 1.5s cubic-bezier(.45,0,.2,1) var(--dl,0s) both}
+.anim-on .pk.a-loop{animation:trip 2.2s cubic-bezier(.45,0,.2,1) var(--dl,0s) infinite both}
+@keyframes trip{0%{opacity:0;transform:translate(0,0)}12%{opacity:1;transform:translate(0,0)}82%{opacity:1;transform:translate(var(--tx),var(--ty))}100%{opacity:0;transform:translate(var(--tx),var(--ty))}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.anim-badge{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--sans);color:var(--blue);margin:0 0 8px}
+
 /* Responsive */
 @media (max-width:1250px){
   .st-grid{grid-template-columns:1fr 1fr}
@@ -368,7 +411,7 @@ footer.src-list ul{columns:2;column-gap:30px;padding-left:20px;margin:0}
   .task::after{transform:scaleX(1)}
 }
 @media print{
-  .topbar,.side,.totop,.learned,.copy,.st-ctrl,.seg{display:none!important}
+  .topbar,.side,.totop,.learned,.copy,.st-ctrl,.seg,.anim-ctl{display:none!important}
   .layout{display:block} main{padding:0}
   .topic{break-inside:avoid;box-shadow:none}
 }
@@ -465,6 +508,7 @@ footer.src-list ul{columns:2;column-gap:30px;padding-left:20px;margin:0}
     <div class="panel">
       <h2>How to Use This Sheet</h2>
       <div class="howto">
+        <div><b>Watch</b>Diagrams with a <i>Play</i> button move step by step. They start when you scroll to them.</div>
         <div><b>Search</b>Press <code>/</code>, then type a method or a config name.</div>
         <div><b>Filter</b>Use the level buttons in the side panel.</div>
         <div><b>Track</b>Select <i>Learned</i> on each topic. Your progress stays in this browser.</div>
@@ -519,41 +563,71 @@ footer.src-list ul{columns:2;column-gap:30px;padding-left:20px;margin:0}
       <div class="w how"><p>The driver divides each job into tasks. Executors run the tasks and keep cached data.</p></div>
       <div class="w benefit"><p>Work runs in parallel. If an executor fails, Spark runs its tasks again on a different executor.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 440" role="img" aria-label="Driver, cluster manager, and executors">
-        <rect x="20" y="150" width="270" height="180" rx="12" class="bx-purple"/>
-        <text x="155" y="184" class="mid lg tx-purple">Driver</text>
-        <text x="155" y="216" class="mid sm">Runs your main program</text>
-        <text x="155" y="244" class="mid sm">Holds the SparkSession</text>
-        <text x="155" y="272" class="mid sm">Plans jobs (DAG)</text>
-        <text x="155" y="300" class="mid sm">Schedules tasks</text>
-        <rect x="365" y="20" width="270" height="86" rx="12" class="bx-yellow"/>
-        <text x="500" y="54" class="mid b">Cluster manager</text>
-        <text x="500" y="84" class="mid sm">Standalone · YARN · Kubernetes</text>
-        <rect x="700" y="130" width="280" height="140" rx="12" class="bx"/>
-        <text x="840" y="154" class="mid xs mut">Worker node 1</text>
-        <rect x="716" y="166" width="248" height="90" rx="10" class="bx-green"/>
-        <text x="840" y="190" class="mid b">Executor</text>
-        <rect x="730" y="204" width="68" height="36" rx="6" class="bx-blue"/><text x="764" y="227" class="mid xs">Task</text>
-        <rect x="806" y="204" width="68" height="36" rx="6" class="bx-blue"/><text x="840" y="227" class="mid xs">Task</text>
-        <rect x="882" y="204" width="68" height="36" rx="6" class="bx-yellow"/><text x="916" y="227" class="mid xs">Cache</text>
-        <rect x="700" y="290" width="280" height="140" rx="12" class="bx"/>
-        <text x="840" y="314" class="mid xs mut">Worker node 2</text>
-        <rect x="716" y="326" width="248" height="90" rx="10" class="bx-green"/>
-        <text x="840" y="350" class="mid b">Executor</text>
-        <rect x="730" y="364" width="68" height="36" rx="6" class="bx-blue"/><text x="764" y="387" class="mid xs">Task</text>
-        <rect x="806" y="364" width="68" height="36" rx="6" class="bx-blue"/><text x="840" y="387" class="mid xs">Task</text>
-        <rect x="882" y="364" width="68" height="36" rx="6" class="bx-yellow"/><text x="916" y="387" class="mid xs">Cache</text>
-        <path d="M240 148L361 84" class="ln yellow" marker-end="url(#ah-yellow)"/>
-        <text x="232" y="104" class="end sm">① request executors</text>
-        <path d="M637 70L832 126" class="ln yellow" marker-end="url(#ah-yellow)"/>
-        <text x="652" y="44" class="sm">② start executors</text>
-        <path d="M292 215L712 211" class="ln purple" marker-end="url(#ah-purple)"/>
-        <path d="M292 245L712 370" class="ln purple" marker-end="url(#ah-purple)"/>
-        <text x="500" y="198" class="mid sm">③ send tasks</text>
-        <path d="M714 400L294 314" class="ln green dash" marker-end="url(#ah-green)"/>
-        <text x="500" y="398" class="mid sm">④ return results</text>
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 440" role="img" aria-label="Animation: the driver gets executors from the cluster manager, sends tasks, gets results, and sends tasks again after a failure">
+        <g data-c="0:a-cur;1:">
+          <rect x="20" y="150" width="270" height="180" rx="12" class="bx-purple"/>
+          <text x="155" y="184" class="mid lg tx-purple">Driver</text>
+          <text x="155" y="216" class="mid sm">Runs your main program</text>
+          <text x="155" y="244" class="mid sm">Holds the SparkSession</text>
+          <text x="155" y="272" class="mid sm">Plans jobs (DAG)</text>
+          <text x="155" y="300" class="mid sm">Schedules tasks</text>
+        </g>
+        <g data-c="0:a-dim;1:">
+          <rect x="365" y="20" width="270" height="86" rx="12" class="bx-yellow"/>
+          <text x="500" y="54" class="mid b">Cluster manager</text>
+          <text x="500" y="84" class="mid sm">Standalone · YARN · Kubernetes</text>
+        </g>
+        <g data-c="0:a-dim;2:">
+          <rect x="700" y="130" width="280" height="140" rx="12" class="bx"/>
+          <text x="840" y="154" class="mid xs mut">Worker node 1</text>
+          <rect x="700" y="290" width="280" height="140" rx="12" class="bx"/>
+          <text x="840" y="314" class="mid xs mut">Worker node 2</text>
+        </g>
+        <g data-in="2">
+          <rect x="716" y="166" width="248" height="90" rx="10" class="bx-green"/>
+          <text x="840" y="190" class="mid b">Executor 1</text>
+          <rect x="882" y="204" width="68" height="36" rx="6" class="bx-yellow"/><text x="916" y="227" class="mid xs">Cache</text>
+        </g>
+        <g data-in="2" data-c="5:a-no">
+          <rect x="716" y="326" width="248" height="90" rx="10" class="bx-green"/>
+          <text x="840" y="350" class="mid b">Executor 2</text>
+          <rect x="882" y="364" width="68" height="36" rx="6" class="bx-yellow"/><text x="916" y="387" class="mid xs">Cache</text>
+        </g>
+        <g data-in="3" style="--od:1.1s" data-c="3:a-run;4:a-ok;5:a-run">
+          <rect x="730" y="204" width="68" height="36" rx="6" class="bx-blue"/><text x="764" y="227" class="mid xs">Task</text>
+          <rect x="806" y="204" width="68" height="36" rx="6" class="bx-blue"/><text x="840" y="227" class="mid xs">Task</text>
+        </g>
+        <g data-in="3" style="--od:1.4s" data-c="3:a-run;4:a-ok;5:a-no">
+          <rect x="730" y="364" width="68" height="36" rx="6" class="bx-blue"/><text x="764" y="387" class="mid xs">Task</text>
+          <rect x="806" y="364" width="68" height="36" rx="6" class="bx-blue"/><text x="840" y="387" class="mid xs">Task</text>
+        </g>
+        <g data-in="1"><path d="M240 148L361 84" class="ln yellow" marker-end="url(#ah-yellow)"/><text x="232" y="104" class="end sm">① request executors</text></g>
+        <g data-in="2"><path d="M637 70L832 126" class="ln yellow" marker-end="url(#ah-yellow)"/><text x="652" y="44" class="sm">② start executors</text></g>
+        <g data-in="3"><path d="M292 215L712 211" class="ln purple" marker-end="url(#ah-purple)"/><path d="M292 245L712 370" class="ln purple" marker-end="url(#ah-purple)"/><text x="500" y="198" class="mid sm">③ send tasks</text></g>
+        <g data-in="4"><path d="M714 400L294 314" class="ln green dash" marker-end="url(#ah-green)"/><text x="500" y="398" class="mid sm">④ return results</text></g>
+        <g data-in="5"><text x="954" y="352" class="end sm b tx-red">✕ lost</text></g>
+        <circle cx="250" cy="145" r="10" class="pk f-yellow" style="--tx:105px;--ty:-62px;" data-c="1:a-trip;2:"/>
+        <circle cx="640" cy="72" r="10" class="pk f-yellow" style="--tx:185px;--ty:50px;" data-c="2:a-trip;3:"/>
+        <circle cx="296" cy="228" r="10" class="pk f-purple" style="--tx:468px;--ty:-6px;" data-c="3:a-trip;4:"/>
+        <circle cx="296" cy="228" r="10" class="pk f-purple" style="--tx:544px;--ty:-6px;--dl:.15s;" data-c="3:a-trip;4:"/>
+        <circle cx="296" cy="236" r="10" class="pk f-purple" style="--tx:468px;--ty:146px;--dl:.3s;" data-c="3:a-trip;4:"/>
+        <circle cx="296" cy="236" r="10" class="pk f-purple" style="--tx:544px;--ty:146px;--dl:.45s;" data-c="3:a-trip;4:"/>
+        <circle cx="764" cy="222" r="10" class="pk f-green" style="--tx:-462px;--ty:84px;" data-c="4:a-trip;5:"/>
+        <circle cx="840" cy="222" r="10" class="pk f-green" style="--tx:-538px;--ty:84px;--dl:.15s;" data-c="4:a-trip;5:"/>
+        <circle cx="764" cy="382" r="10" class="pk f-green" style="--tx:-462px;--ty:-76px;--dl:.3s;" data-c="4:a-trip;5:"/>
+        <circle cx="840" cy="382" r="10" class="pk f-green" style="--tx:-538px;--ty:-76px;--dl:.45s;" data-c="4:a-trip;5:"/>
+        <circle cx="296" cy="236" r="10" class="pk f-purple" style="--tx:468px;--ty:-14px;" data-c="5:a-trip"/>
+        <circle cx="296" cy="236" r="10" class="pk f-purple" style="--tx:544px;--ty:-14px;--dl:.2s;" data-c="5:a-trip"/>
       </svg>
+      <ol class="anim-steps">
+        <li>You start the application. The <b>driver</b> starts first. It runs your code and controls all the work.</li>
+        <li>① The driver asks the <b>cluster manager</b> for executors.</li>
+        <li>② The cluster manager starts <b>executors</b> on the worker nodes. The executors connect to the driver.</li>
+        <li>③ You call an action. The driver divides the job into stages and <b>tasks</b>, and sends the tasks to the executors.</li>
+        <li>④ The executors run the tasks at the same time and send the results to the driver.</li>
+        <li>If an executor is lost, its tasks and cached data are lost too. The driver runs the lost work again on a different executor. The job continues.</li>
+      </ol>
       <figcaption>The numbers show the order of events when your application starts and runs a job.</figcaption>
     </figure>
     <div class="tw"><table class="t">
@@ -620,14 +694,14 @@ spark.stop()                               # release resources at the end</pre>
       <div class="w how"><p>Create or read a DataFrame. Chain transformations. Call an action to get the result.</p></div>
       <div class="w benefit"><p>The optimizer plans the work for you. Each partition is processed in parallel.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 330" role="img" aria-label="A DataFrame split into three partitions, one task per partition">
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 330" role="img" aria-label="Animation: a table is divided into three partitions, and three tasks process them at the same time">
         <rect x="20" y="18" width="380" height="36" class="bx-gray"/>
         <text x="40" y="42" class="b sm">id</text><text x="120" y="42" class="b sm">name</text><text x="260" y="42" class="b sm">city</text>
-        <g style="stroke-width:1">
-        <rect x="20" y="54" width="380" height="28" class="bx-blue" style="stroke-width:1"/><rect x="20" y="82" width="380" height="28" class="bx-blue" style="stroke-width:1"/><rect x="20" y="110" width="380" height="28" class="bx-blue" style="stroke-width:1"/>
-        <rect x="20" y="138" width="380" height="28" class="bx-green" style="stroke-width:1"/><rect x="20" y="166" width="380" height="28" class="bx-green" style="stroke-width:1"/><rect x="20" y="194" width="380" height="28" class="bx-green" style="stroke-width:1"/>
-        <rect x="20" y="222" width="380" height="28" class="bx-purple" style="stroke-width:1"/><rect x="20" y="250" width="380" height="28" class="bx-purple" style="stroke-width:1"/><rect x="20" y="278" width="380" height="28" class="bx-purple" style="stroke-width:1"/>
+        <g>
+          <rect x="20" y="54" width="380" height="28" class="bx-blue" style="stroke-width:1" data-c="0:a-bxgray;1:"/><rect x="20" y="82" width="380" height="28" class="bx-blue" style="stroke-width:1" data-c="0:a-bxgray;1:"/><rect x="20" y="110" width="380" height="28" class="bx-blue" style="stroke-width:1" data-c="0:a-bxgray;1:"/>
+          <rect x="20" y="138" width="380" height="28" class="bx-green" style="stroke-width:1" data-c="0:a-bxgray;1:"/><rect x="20" y="166" width="380" height="28" class="bx-green" style="stroke-width:1" data-c="0:a-bxgray;1:"/><rect x="20" y="194" width="380" height="28" class="bx-green" style="stroke-width:1" data-c="0:a-bxgray;1:"/>
+          <rect x="20" y="222" width="380" height="28" class="bx-purple" style="stroke-width:1" data-c="0:a-bxgray;1:"/><rect x="20" y="250" width="380" height="28" class="bx-purple" style="stroke-width:1" data-c="0:a-bxgray;1:"/><rect x="20" y="278" width="380" height="28" class="bx-purple" style="stroke-width:1" data-c="0:a-bxgray;1:"/>
         </g>
         <text x="40" y="73" class="sm">1</text><text x="120" y="73" class="sm">Ana</text><text x="260" y="73" class="sm">Pune</text>
         <text x="40" y="101" class="sm">2</text><text x="120" y="101" class="sm">Ben</text><text x="260" y="101" class="sm">Oslo</text>
@@ -638,17 +712,40 @@ spark.stop()                               # release resources at the end</pre>
         <text x="40" y="241" class="sm">7</text><text x="120" y="241" class="sm">Gus</text><text x="260" y="241" class="sm">Bonn</text>
         <text x="40" y="269" class="sm">8</text><text x="120" y="269" class="sm">Hal</text><text x="260" y="269" class="sm">Doha</text>
         <text x="40" y="297" class="sm">9</text><text x="120" y="297" class="sm">Ivy</text><text x="260" y="297" class="sm">Baku</text>
-        <rect x="410" y="56" width="8" height="80" rx="3" class="f-blue"/><text x="428" y="101" class="b tx-blue">Partition 1</text>
-        <rect x="410" y="140" width="8" height="80" rx="3" class="f-green"/><text x="428" y="185" class="b tx-green">Partition 2</text>
-        <rect x="410" y="224" width="8" height="80" rx="3" class="f-purple"/><text x="428" y="269" class="b tx-purple">Partition 3</text>
-        <path d="M540 96H654" class="ln blue" marker-end="url(#ah-blue)"/>
-        <path d="M540 180H654" class="ln green" marker-end="url(#ah-green)"/>
-        <path d="M540 264H654" class="ln purple" marker-end="url(#ah-purple)"/>
-        <rect x="660" y="58" width="320" height="76" rx="10" class="bx-green"/><text x="680" y="89" class="b">Executor 1</text><text x="680" y="116" class="sm">Task 1 processes Partition 1</text>
-        <rect x="660" y="142" width="320" height="76" rx="10" class="bx-green"/><text x="680" y="173" class="b">Executor 2</text><text x="680" y="200" class="sm">Task 2 processes Partition 2</text>
-        <rect x="660" y="226" width="320" height="76" rx="10" class="bx-green"/><text x="680" y="257" class="b">Executor 3</text><text x="680" y="284" class="sm">Task 3 processes Partition 3</text>
+        <g data-in="1">
+          <rect x="410" y="56" width="8" height="80" rx="3" class="f-blue"/><text x="428" y="101" class="b tx-blue">Partition 1</text>
+          <rect x="410" y="140" width="8" height="80" rx="3" class="f-green"/><text x="428" y="185" class="b tx-green">Partition 2</text>
+          <rect x="410" y="224" width="8" height="80" rx="3" class="f-purple"/><text x="428" y="269" class="b tx-purple">Partition 3</text>
+        </g>
+        <g data-in="2">
+          <path d="M540 96H654" class="ln blue" marker-end="url(#ah-blue)"/>
+          <path d="M540 180H654" class="ln green" marker-end="url(#ah-green)"/>
+          <path d="M540 264H654" class="ln purple" marker-end="url(#ah-purple)"/>
+        </g>
+        <g data-in="2" style="--od:1s">
+          <rect x="660" y="58" width="320" height="76" rx="10" class="bx-green"/><text x="680" y="89" class="b">Executor 1</text><text x="680" y="116" class="sm">Task 1 processes Partition 1</text>
+          <rect x="660" y="142" width="320" height="76" rx="10" class="bx-green"/><text x="680" y="173" class="b">Executor 2</text><text x="680" y="200" class="sm">Task 2 processes Partition 2</text>
+          <rect x="660" y="226" width="320" height="76" rx="10" class="bx-green"/><text x="680" y="257" class="b">Executor 3</text><text x="680" y="284" class="sm">Task 3 processes Partition 3</text>
+        </g>
+        <g data-in="3">
+          <rect x="830" y="76" width="130" height="10" rx="5" class="bx-gray" style="stroke-width:1"/>
+          <rect x="830" y="160" width="130" height="10" rx="5" class="bx-gray" style="stroke-width:1"/>
+          <rect x="830" y="244" width="130" height="10" rx="5" class="bx-gray" style="stroke-width:1"/>
+        </g>
+        <rect x="830" y="76" width="130" height="10" rx="5" class="f-blue a-bar" data-c="3:a-full"/>
+        <rect x="830" y="160" width="130" height="10" rx="5" class="f-green a-bar" data-c="3:a-full" style="--dl:.25s"/>
+        <rect x="830" y="244" width="130" height="10" rx="5" class="f-purple a-bar" data-c="3:a-full" style="--dl:.1s"/>
+        <circle cx="540" cy="96" r="10" class="pk f-blue" style="--tx:116px;--ty:0px" data-c="2:a-trip;3:"/>
+        <circle cx="540" cy="180" r="10" class="pk f-green" style="--tx:116px;--ty:0px;--dl:.15s" data-c="2:a-trip;3:"/>
+        <circle cx="540" cy="264" r="10" class="pk f-purple" style="--tx:116px;--ty:0px;--dl:.3s" data-c="2:a-trip;3:"/>
       </svg>
-      <figcaption>One table, three partitions, three tasks that run at the same time.</figcaption>
+      <ol class="anim-steps">
+        <li>A DataFrame looks like one table with named columns.</li>
+        <li>Spark divides the rows into <b>partitions</b>. Partitions can be on different computers.</li>
+        <li>Spark makes one <b>task</b> for each partition and sends the tasks to the executors.</li>
+        <li>The three tasks run at the same time. Each task processes only its own rows.</li>
+      </ol>
+      <figcaption>In this example, each executor runs one task. An executor can run many tasks at the same time: one task for each CPU core.</figcaption>
     </figure>
     <div class="grid2">
       <div class="card c-blue"><h4>Row</h4><p>One record. In Python: <code>Row(id=1, name="Ana")</code>.</p></div>
@@ -683,6 +780,7 @@ spark.stop()                               # release resources at the end</pre>
       </div>
       <p class="st-msg" id="lzMsg" aria-live="polite"></p>
       <div class="st-ctrl">
+        <button class="btn" id="lzPlay" type="button">▶ Play</button>
         <button class="btn" id="lzPrev" type="button">◀ Back</button>
         <button class="btn primary" id="lzNext" type="button">Next step ▶</button>
         <span class="cnt" id="lzStep"></span>
@@ -992,30 +1090,61 @@ df.select(sf.expr("upper(name) AS name_uc"))</pre>
       <div class="w how"><p>Give a Column condition or a SQL string. Combine conditions with <code>&amp;</code> (and), <code>|</code> (or), and <code>~</code> (not).</p></div>
       <div class="w benefit"><p>Spark pushes filters down to the data source. For Parquet, it can skip whole files and row groups.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 270" role="img" aria-label="Rows go through a filter gate; two rows pass and three rows are dropped">
-        <rect x="20" y="20" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="44" class="mid mono">North · 250</text>
-        <rect x="20" y="68" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="92" class="mid mono">South · 300</text>
-        <rect x="20" y="116" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="140" class="mid mono">North · 80</text>
-        <rect x="20" y="164" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="188" class="mid mono">North · 120</text>
-        <rect x="20" y="212" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="236" class="mid mono">East · 500</text>
-        <path d="M222 38L376 120M222 86L376 126M222 134L376 132M222 182L376 138M222 230L376 144" class="ln thin"/>
-        <rect x="380" y="70" width="260" height="124" rx="12" class="bx-blue"/>
-        <text x="510" y="100" class="mid b tx-blue">filter</text>
-        <text x="510" y="132" class="mid mono">(amount &gt; 100)</text>
-        <text x="510" y="160" class="mid mono">&amp; (region == "North")</text>
-        <path d="M642 110L756 60" class="ln green thick" marker-end="url(#ah-green)"/>
-        <text x="690" y="70" class="mid sm b tx-green">true</text>
-        <path d="M642 160L756 200" class="ln red dash" marker-end="url(#ah-red)"/>
-        <text x="690" y="208" class="mid sm b tx-red">false / NULL</text>
-        <rect x="760" y="20" width="220" height="36" rx="8" class="bx-green"/><text x="870" y="44" class="mid mono">North · 250</text>
-        <rect x="760" y="64" width="220" height="36" rx="8" class="bx-green"/><text x="870" y="88" class="mid mono">North · 120</text>
-        <rect x="760" y="150" width="220" height="100" rx="8" class="bx-red" style="stroke-dasharray:6 5"/>
-        <text x="870" y="176" class="mid mono mut">South · 300</text>
-        <text x="870" y="204" class="mid mono mut">North · 80</text>
-        <text x="870" y="232" class="mid mono mut">East · 500</text>
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 340" role="img" aria-label="Animation: six rows go through a filter. Two rows are true and pass. Four rows are false or NULL and Spark drops them.">
+        <text x="120" y="16" class="mid xs mut">input rows</text>
+        <path d="M222 42L376 160M222 92L376 166M222 142L376 172M222 192L376 178M222 242L376 184M222 292L376 190" class="ln thin"/>
+        <g data-c="2:a-dim">
+          <rect x="20" y="24" width="200" height="36" rx="8" class="bx-gray"/><text x="34" y="48" class="mono">North · 250</text>
+          <rect x="20" y="74" width="200" height="36" rx="8" class="bx-gray"/><text x="34" y="98" class="mono">South · 300</text>
+          <rect x="20" y="124" width="200" height="36" rx="8" class="bx-gray"/><text x="34" y="148" class="mono">North · 80</text>
+          <rect x="20" y="174" width="200" height="36" rx="8" class="bx-gray"/><text x="34" y="198" class="mono">North · NULL</text>
+          <rect x="20" y="224" width="200" height="36" rx="8" class="bx-gray"/><text x="34" y="248" class="mono">North · 120</text>
+          <rect x="20" y="274" width="200" height="36" rx="8" class="bx-gray"/><text x="34" y="298" class="mono">East · 500</text>
+        </g>
+          <text data-in="1" data-out="2" x="212" y="48" class="end sm b tx-green">true</text>
+          <text data-in="1" data-out="2" x="212" y="98" class="end sm b tx-red" style="--od:.15s">false</text>
+          <text data-in="1" data-out="2" x="212" y="148" class="end sm b tx-red" style="--od:.3s">false</text>
+          <text data-in="1" data-out="2" x="212" y="198" class="end sm b tx-red" style="--od:.45s">NULL</text>
+          <text data-in="1" data-out="2" x="212" y="248" class="end sm b tx-green" style="--od:.6s">true</text>
+          <text data-in="1" data-out="2" x="212" y="298" class="end sm b tx-red" style="--od:.75s">false</text>
+        <rect x="380" y="110" width="260" height="124" rx="12" class="bx-blue" data-c="1:a-cur;2:"/>
+        <text x="510" y="140" class="mid b tx-blue">filter</text>
+        <text x="510" y="172" class="mid mono">(amount &gt; 100)</text>
+        <text x="510" y="200" class="mid mono">&amp; (region == "North")</text>
+        <text x="870" y="16" class="mid xs b tx-green">result</text>
+        <rect x="750" y="24" width="240" height="104" rx="10" class="bx" style="stroke-dasharray:6 5"/>
+        <rect x="750" y="150" width="240" height="184" rx="10" class="bx-red" style="stroke-dasharray:6 5;opacity:.6"/>
+        <text x="870" y="328" class="mid xs b tx-red">dropped</text>
+        <path d="M642 150L744 84" class="ln green thick" marker-end="url(#ah-green)"/>
+        <text x="682" y="106" class="mid sm b tx-green">true</text>
+        <path d="M642 200L744 232" class="ln red dash" marker-end="url(#ah-red)"/>
+        <text x="688" y="262" class="mid sm b tx-red">false / NULL</text>
+        <g data-in="2" data-m="1:0,0;2:740,10" class="a-ok">
+          <rect x="20" y="24" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="48" class="mid mono">North · 250</text>
+        </g>
+        <g data-in="2" data-m="1:0,0;2:740,-144" class="a-ok" style="--dl:.2s">
+          <rect x="20" y="224" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="248" class="mid mono">North · 120</text>
+        </g>
+        <g data-in="2" data-m="1:0,0;2:740,82" class="a-no" style="--dl:.1s">
+          <rect x="20" y="74" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="98" class="mid mono">South · 300</text>
+        </g>
+        <g data-in="2" data-m="1:0,0;2:740,72" class="a-no" style="--dl:.3s">
+          <rect x="20" y="124" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="148" class="mid mono">North · 80</text>
+        </g>
+        <g data-in="2" data-m="1:0,0;2:740,62" class="a-no" style="--dl:.4s">
+          <rect x="20" y="174" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="198" class="mid mono">North · NULL</text>
+        </g>
+        <g data-in="2" data-m="1:0,0;2:740,2" class="a-no" style="--dl:.5s">
+          <rect x="20" y="274" width="200" height="36" rx="8" class="bx-gray"/><text x="120" y="298" class="mid mono">East · 500</text>
+        </g>
       </svg>
-      <figcaption>Only rows where the condition is true pass. Spark drops a row if its condition is false or NULL.</figcaption>
+      <ol class="anim-steps">
+        <li>Six rows go into <code>filter</code>. The condition: amount is more than 100 and the region is North.</li>
+        <li>Spark checks the condition on each row. The result is <b>true</b>, <b>false</b>, or <b>NULL</b>. NULL &gt; 100 gives NULL.</li>
+        <li>Only the <b>true</b> rows go to the result. Spark drops the rows with false or NULL.</li>
+      </ol>
+      <figcaption>A comparison with NULL never gives true. To find NULL values, use <code>isNull()</code>.</figcaption>
     </figure>
     <div class="tw"><table class="t">
       <tr><th>Operator or method</th><th>Meaning</th><th>Example</th></tr>
@@ -1229,29 +1358,61 @@ df.orderBy(sf.desc("amount"), "order_id").limit(10)   # top 10, order_id breaks 
       <div class="w how"><p>Call <code>df.groupBy(keys).agg(functions)</code>. Give each result a name with <code>.alias()</code>.</p></div>
       <div class="w benefit"><p>For <code>sum</code> and <code>count</code>, Spark first adds values inside each partition. Then it sends only these small partial results across the network.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 300" role="img" aria-label="Partial aggregation in each partition, then a shuffle by key, then the final sum">
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 300" role="img" aria-label="Animation: each partition adds its rows first, then a shuffle sends the partial sums by key, then Spark adds them to get the final sums">
         <text x="110" y="22" class="mid sm b">1 · Input partitions</text>
-        <text x="380" y="22" class="mid sm b tx-green">2 · Partial sum (no shuffle)</text>
-        <text x="790" y="22" class="mid sm b tx-red">3 · Shuffle by key, final sum</text>
+        <text x="380" y="22" class="mid sm b tx-green" data-in="1">2 · Partial sum (no shuffle)</text>
+        <text x="790" y="22" class="mid sm b tx-red" data-in="2">3 · Shuffle by key, final sum</text>
         <rect x="20" y="36" width="180" height="118" rx="10" class="bx"/><text x="30" y="54" class="xs mut">Partition 1</text>
-        <rect x="40" y="62" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="80" class="mid sm">North · 10</text>
-        <rect x="40" y="92" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="110" class="mid sm">South · 5</text>
-        <rect x="40" y="122" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="140" class="mid sm">North · 7</text>
         <rect x="20" y="166" width="180" height="118" rx="10" class="bx"/><text x="30" y="184" class="xs mut">Partition 2</text>
-        <rect x="40" y="192" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="210" class="mid sm">South · 3</text>
-        <rect x="40" y="222" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="240" class="mid sm">North · 2</text>
-        <rect x="40" y="252" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="270" class="mid sm">South · 8</text>
-        <path d="M202 95H306" class="ln green thick" marker-end="url(#ah-green)"/><path d="M202 225H306" class="ln green thick" marker-end="url(#ah-green)"/>
-        <rect x="310" y="62" width="140" height="28" rx="6" class="bx-blue"/><text x="380" y="81" class="mid sm b">North · 17</text>
-        <rect x="310" y="100" width="140" height="28" rx="6" class="bx-purple"/><text x="380" y="119" class="mid sm b">South · 5</text>
-        <rect x="310" y="192" width="140" height="28" rx="6" class="bx-blue"/><text x="380" y="211" class="mid sm b">North · 2</text>
-        <rect x="310" y="230" width="140" height="28" rx="6" class="bx-purple"/><text x="380" y="249" class="mid sm b">South · 11</text>
-        <path d="M452 76L656 104" class="ln red" marker-end="url(#ah-red)"/><path d="M452 206L656 112" class="ln red" marker-end="url(#ah-red)"/><path d="M452 114L656 192" class="ln red" marker-end="url(#ah-red)"/><path d="M452 244L656 200" class="ln red" marker-end="url(#ah-red)"/>
-        <rect x="660" y="76" width="300" height="56" rx="10" class="bx-blue"/><text x="810" y="110" class="mid b">North = 17 + 2 = 19</text>
-        <rect x="660" y="168" width="300" height="56" rx="10" class="bx-purple"/><text x="810" y="202" class="mid b">South = 5 + 11 = 16</text>
+        <g data-c="1:a-dim">
+          <rect x="40" y="62" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="80" class="mid sm">North · 10</text>
+          <rect x="40" y="92" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="110" class="mid sm">South · 5</text>
+          <rect x="40" y="122" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="140" class="mid sm">North · 7</text>
+          <rect x="40" y="192" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="210" class="mid sm">South · 3</text>
+          <rect x="40" y="222" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="240" class="mid sm">North · 2</text>
+          <rect x="40" y="252" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="270" class="mid sm">South · 8</text>
+        </g>
+        <g data-in="1"><path d="M202 95H306" class="ln green thick" marker-end="url(#ah-green)"/><path d="M202 225H306" class="ln green thick" marker-end="url(#ah-green)"/></g>
+        <g class="pk" style="--tx:270px;--ty:0px" data-c="1:a-trip;2:"><rect x="40" y="62" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="80" class="mid sm">North · 10</text></g>
+        <g class="pk" style="--tx:270px;--ty:-60px;--dl:.15s" data-c="1:a-trip;2:"><rect x="40" y="122" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="140" class="mid sm">North · 7</text></g>
+        <g class="pk" style="--tx:270px;--ty:8px;--dl:.3s" data-c="1:a-trip;2:"><rect x="40" y="92" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="110" class="mid sm">South · 5</text></g>
+        <g class="pk" style="--tx:270px;--ty:-30px" data-c="1:a-trip;2:"><rect x="40" y="222" width="140" height="26" rx="6" class="bx-blue"/><text x="110" y="240" class="mid sm">North · 2</text></g>
+        <g class="pk" style="--tx:270px;--ty:38px;--dl:.15s" data-c="1:a-trip;2:"><rect x="40" y="192" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="210" class="mid sm">South · 3</text></g>
+        <g class="pk" style="--tx:270px;--ty:-22px;--dl:.3s" data-c="1:a-trip;2:"><rect x="40" y="252" width="140" height="26" rx="6" class="bx-purple"/><text x="110" y="270" class="mid sm">South · 8</text></g>
+        <g data-in="1" style="--od:1.3s">
+          <rect x="310" y="62" width="140" height="28" rx="6" class="bx-blue"/><text x="380" y="81" class="mid sm b">North · 17</text>
+          <rect x="310" y="100" width="140" height="28" rx="6" class="bx-purple"/><text x="380" y="119" class="mid sm b">South · 5</text>
+          <rect x="310" y="192" width="140" height="28" rx="6" class="bx-blue"/><text x="380" y="211" class="mid sm b">North · 2</text>
+          <rect x="310" y="230" width="140" height="28" rx="6" class="bx-purple"/><text x="380" y="249" class="mid sm b">South · 11</text>
+        </g>
+        <g data-in="2"><path d="M452 76L656 104" class="ln red" marker-end="url(#ah-red)"/><path d="M452 206L656 112" class="ln red" marker-end="url(#ah-red)"/><path d="M452 114L656 192" class="ln red" marker-end="url(#ah-red)"/><path d="M452 244L656 200" class="ln red" marker-end="url(#ah-red)"/></g>
+        <g data-in="2">
+          <rect x="660" y="66" width="300" height="72" rx="10" class="bx-blue"/>
+          <rect x="660" y="164" width="300" height="72" rx="10" class="bx-purple"/>
+          <text x="672" y="84" class="xs b mut">North partition</text>
+          <text x="672" y="182" class="xs b mut">South partition</text>
+        </g>
+        <g data-in="2" data-out="3" style="--od:1.7s">
+          <rect x="670" y="94" width="140" height="28" rx="6" class="bx-blue"/><text x="740" y="113" class="mid sm b">North · 17</text>
+          <rect x="814" y="94" width="140" height="28" rx="6" class="bx-blue"/><text x="884" y="113" class="mid sm b">North · 2</text>
+          <rect x="670" y="192" width="140" height="28" rx="6" class="bx-purple"/><text x="740" y="211" class="mid sm b">South · 5</text>
+          <rect x="814" y="192" width="140" height="28" rx="6" class="bx-purple"/><text x="884" y="211" class="mid sm b">South · 11</text>
+        </g>
+        <g class="pk" style="--tx:360px;--ty:32px" data-c="2:a-trip;3:"><rect x="310" y="62" width="140" height="28" rx="6" class="bx-blue"/><text x="380" y="81" class="mid sm b">North · 17</text></g>
+        <g class="pk" style="--tx:504px;--ty:-98px;--dl:.2s" data-c="2:a-trip;3:"><rect x="310" y="192" width="140" height="28" rx="6" class="bx-blue"/><text x="380" y="211" class="mid sm b">North · 2</text></g>
+        <g class="pk" style="--tx:360px;--ty:92px;--dl:.4s" data-c="2:a-trip;3:"><rect x="310" y="100" width="140" height="28" rx="6" class="bx-purple"/><text x="380" y="119" class="mid sm b">South · 5</text></g>
+        <g class="pk" style="--tx:504px;--ty:-38px;--dl:.6s" data-c="2:a-trip;3:"><rect x="310" y="230" width="140" height="28" rx="6" class="bx-purple"/><text x="380" y="249" class="mid sm b">South · 11</text></g>
+        <text x="810" y="114" class="mid b" data-in="3">North = 17 + 2 = 19</text>
+        <text x="810" y="212" class="mid b" data-in="3">South = 5 + 11 = 16</text>
       </svg>
-      <figcaption><code>df.groupBy("region").agg(sf.sum("amount"))</code>. Only 4 small rows cross the network, not all 6 input rows.</figcaption>
+      <ol class="anim-steps">
+        <li>Six rows in two partitions. The goal: the total amount for each region.</li>
+        <li>Each partition adds the amounts for each region. For North: 17 in partition 1 and 2 in partition 2. This <b>partial sum</b> needs no shuffle.</li>
+        <li><b>Shuffle</b>: Spark sends each partial sum to the partition for its key. Only 4 small rows go into the shuffle, not the 6 input rows.</li>
+        <li>Each final partition adds its partial sums: North = 19 and South = 16.</li>
+      </ol>
+      <figcaption>You write one line: <code>df.groupBy("region").agg(sf.sum("amount"))</code>. Spark adds the partial sum step for you.</figcaption>
     </figure>
     <pre class="code" data-lang="python">from pyspark.sql import functions as sf
 
@@ -1593,43 +1754,62 @@ spark.catalog.listTables()</pre>
       <div class="w how"><p>Do narrow steps (<code>filter</code>, <code>select</code>) first. They make the data smaller before a wide step.</p></div>
       <div class="w benefit"><p>Spark runs many narrow steps together in one stage, in memory, with no network traffic.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 300" role="img" aria-label="Narrow: one input partition to one output partition. Wide: each output partition gets data from all input partitions.">
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 300" role="img" aria-label="Animation: in a narrow step, rows stay in their partition. In a wide step, rows move across partitions so that each key is in one partition.">
         <text x="240" y="24" class="mid b tx-green">Narrow · filter, select, withColumn</text>
         <text x="240" y="46" class="mid xs mut">no shuffle · each partition stays where it is</text>
         <rect x="30" y="64" width="160" height="56" rx="10" class="bx"/>
-        <circle cx="62" cy="92" r="9" class="f-blue"/><circle cx="94" cy="92" r="9" class="f-purple"/><circle cx="126" cy="92" r="9" class="f-orange"/><circle cx="158" cy="92" r="9" class="f-blue"/>
+        <rect x="290" y="64" width="160" height="56" rx="10" class="bx-green" data-in="1"/>
         <rect x="30" y="140" width="160" height="56" rx="10" class="bx"/>
-        <circle cx="62" cy="168" r="9" class="f-purple"/><circle cx="94" cy="168" r="9" class="f-orange"/><circle cx="126" cy="168" r="9" class="f-blue"/><circle cx="158" cy="168" r="9" class="f-purple"/>
+        <rect x="290" y="140" width="160" height="56" rx="10" class="bx-green" data-in="1"/>
         <rect x="30" y="216" width="160" height="56" rx="10" class="bx"/>
-        <circle cx="62" cy="244" r="9" class="f-orange"/><circle cx="94" cy="244" r="9" class="f-blue"/><circle cx="126" cy="244" r="9" class="f-orange"/><circle cx="158" cy="244" r="9" class="f-purple"/>
-        <path d="M194 92H286" class="ln green thick" marker-end="url(#ah-green)"/>
-        <path d="M194 168H286" class="ln green thick" marker-end="url(#ah-green)"/>
-        <path d="M194 244H286" class="ln green thick" marker-end="url(#ah-green)"/>
-        <rect x="290" y="64" width="160" height="56" rx="10" class="bx-green"/>
-        <circle cx="322" cy="92" r="9" class="f-blue"/><circle cx="354" cy="92" r="9" class="f-orange"/><circle cx="386" cy="92" r="9" class="f-blue"/>
-        <rect x="290" y="140" width="160" height="56" rx="10" class="bx-green"/>
-        <circle cx="322" cy="168" r="9" class="f-orange"/><circle cx="354" cy="168" r="9" class="f-blue"/>
-        <rect x="290" y="216" width="160" height="56" rx="10" class="bx-green"/>
-        <circle cx="322" cy="244" r="9" class="f-orange"/><circle cx="354" cy="244" r="9" class="f-blue"/><circle cx="386" cy="244" r="9" class="f-orange"/>
+        <rect x="290" y="216" width="160" height="56" rx="10" class="bx-green" data-in="1"/>
+        <g aria-hidden="true"><circle cx="62" cy="92" r="9" class="f-blue" opacity=".22"/><circle cx="94" cy="92" r="9" class="f-purple" opacity=".22"/><circle cx="126" cy="92" r="9" class="f-orange" opacity=".22"/><circle cx="158" cy="92" r="9" class="f-blue" opacity=".22"/><circle cx="62" cy="168" r="9" class="f-purple" opacity=".22"/><circle cx="94" cy="168" r="9" class="f-orange" opacity=".22"/><circle cx="126" cy="168" r="9" class="f-blue" opacity=".22"/><circle cx="158" cy="168" r="9" class="f-purple" opacity=".22"/><circle cx="62" cy="244" r="9" class="f-orange" opacity=".22"/><circle cx="94" cy="244" r="9" class="f-blue" opacity=".22"/><circle cx="126" cy="244" r="9" class="f-orange" opacity=".22"/><circle cx="158" cy="244" r="9" class="f-purple" opacity=".22"/></g>
+        <g data-in="1"><path d="M194 92H286" class="ln green thick" marker-end="url(#ah-green)"/><path d="M194 168H286" class="ln green thick" marker-end="url(#ah-green)"/><path d="M194 244H286" class="ln green thick" marker-end="url(#ah-green)"/></g>
+        <circle cx="62" cy="92" r="9" class="f-blue" data-m="1:260,0" style="--dl:0.35s"/>
+        <circle cx="94" cy="92" r="9" class="f-purple" data-out="1" style="--od:.1s"/>
+        <circle cx="126" cy="92" r="9" class="f-orange" data-m="1:228,0" style="--dl:0.35s"/>
+        <circle cx="158" cy="92" r="9" class="f-blue" data-m="1:228,0" style="--dl:0.35s"/>
+        <circle cx="62" cy="168" r="9" class="f-purple" data-out="1" style="--od:.1s"/>
+        <circle cx="94" cy="168" r="9" class="f-orange" data-m="1:228,0" style="--dl:0.45s"/>
+        <circle cx="126" cy="168" r="9" class="f-blue" data-m="1:228,0" style="--dl:0.45s"/>
+        <circle cx="158" cy="168" r="9" class="f-purple" data-out="1" style="--od:.1s"/>
+        <circle cx="62" cy="244" r="9" class="f-orange" data-m="1:260,0" style="--dl:0.55s"/>
+        <circle cx="94" cy="244" r="9" class="f-blue" data-m="1:260,0" style="--dl:0.55s"/>
+        <circle cx="126" cy="244" r="9" class="f-orange" data-m="1:260,0" style="--dl:0.55s"/>
+        <circle cx="158" cy="244" r="9" class="f-purple" data-out="1" style="--od:.1s"/>
         <path d="M500 14V290" class="ln dash thin"/>
-        <text x="760" y="24" class="mid b tx-red">Wide · groupBy, join, orderBy, distinct</text>
-        <text x="760" y="46" class="mid xs mut">each output partition needs data from all inputs</text>
+        <text x="760" y="24" class="mid b tx-red" data-c="0:a-dim;2:">Wide · groupBy, join, orderBy, distinct</text>
+        <text x="760" y="46" class="mid xs mut" data-c="0:a-dim;2:">an output partition can need rows from many inputs</text>
         <rect x="550" y="64" width="160" height="56" rx="10" class="bx"/>
-        <circle cx="582" cy="92" r="9" class="f-blue"/><circle cx="614" cy="92" r="9" class="f-purple"/><circle cx="646" cy="92" r="9" class="f-orange"/><circle cx="678" cy="92" r="9" class="f-blue"/>
+        <rect x="810" y="64" width="160" height="56" rx="10" class="bx-red" data-in="2"/>
         <rect x="550" y="140" width="160" height="56" rx="10" class="bx"/>
-        <circle cx="582" cy="168" r="9" class="f-purple"/><circle cx="614" cy="168" r="9" class="f-orange"/><circle cx="646" cy="168" r="9" class="f-blue"/><circle cx="678" cy="168" r="9" class="f-purple"/>
+        <rect x="810" y="140" width="160" height="56" rx="10" class="bx-red" data-in="2"/>
         <rect x="550" y="216" width="160" height="56" rx="10" class="bx"/>
-        <circle cx="582" cy="244" r="9" class="f-orange"/><circle cx="614" cy="244" r="9" class="f-blue"/><circle cx="646" cy="244" r="9" class="f-orange"/><circle cx="678" cy="244" r="9" class="f-purple"/>
-        <path d="M714 92L806 92M714 92L806 168M714 92L806 244M714 168L806 92M714 168L806 168M714 168L806 244M714 244L806 92M714 244L806 168M714 244L806 244" class="ln red thin"/>
-        <rect x="810" y="64" width="160" height="56" rx="10" class="bx-red"/>
-        <circle cx="842" cy="92" r="9" class="f-blue"/><circle cx="874" cy="92" r="9" class="f-blue"/><circle cx="906" cy="92" r="9" class="f-blue"/><circle cx="938" cy="92" r="9" class="f-blue"/>
-        <rect x="810" y="140" width="160" height="56" rx="10" class="bx-red"/>
-        <circle cx="842" cy="168" r="9" class="f-purple"/><circle cx="874" cy="168" r="9" class="f-purple"/><circle cx="906" cy="168" r="9" class="f-purple"/><circle cx="938" cy="168" r="9" class="f-purple"/>
-        <rect x="810" y="216" width="160" height="56" rx="10" class="bx-red"/>
-        <circle cx="842" cy="244" r="9" class="f-orange"/><circle cx="874" cy="244" r="9" class="f-orange"/><circle cx="906" cy="244" r="9" class="f-orange"/><circle cx="938" cy="244" r="9" class="f-orange"/>
+        <rect x="810" y="216" width="160" height="56" rx="10" class="bx-red" data-in="2"/>
+        <g aria-hidden="true"><circle cx="582" cy="92" r="9" class="f-blue" opacity=".22"/><circle cx="614" cy="92" r="9" class="f-purple" opacity=".22"/><circle cx="646" cy="92" r="9" class="f-orange" opacity=".22"/><circle cx="678" cy="92" r="9" class="f-blue" opacity=".22"/><circle cx="582" cy="168" r="9" class="f-purple" opacity=".22"/><circle cx="614" cy="168" r="9" class="f-orange" opacity=".22"/><circle cx="646" cy="168" r="9" class="f-blue" opacity=".22"/><circle cx="678" cy="168" r="9" class="f-purple" opacity=".22"/><circle cx="582" cy="244" r="9" class="f-orange" opacity=".22"/><circle cx="614" cy="244" r="9" class="f-blue" opacity=".22"/><circle cx="646" cy="244" r="9" class="f-orange" opacity=".22"/><circle cx="678" cy="244" r="9" class="f-purple" opacity=".22"/></g>
+        <path d="M714 92L806 92M714 92L806 168M714 92L806 244M714 168L806 92M714 168L806 168M714 168L806 244M714 244L806 92M714 244L806 168M714 244L806 244" class="ln red thin" data-in="2" data-c="2:a-flow;3:"/>
+        <circle cx="582" cy="92" r="9" class="f-blue" data-m="2:260,0" style="--dl:0.00s"/>
+        <circle cx="614" cy="92" r="9" class="f-purple" data-m="2:228,76" style="--dl:0.08s"/>
+        <circle cx="646" cy="92" r="9" class="f-orange" data-m="2:196,152" style="--dl:0.16s"/>
+        <circle cx="678" cy="92" r="9" class="f-blue" data-m="2:196,0" style="--dl:0.24s"/>
+        <circle cx="582" cy="168" r="9" class="f-purple" data-m="2:292,0" style="--dl:0.32s"/>
+        <circle cx="614" cy="168" r="9" class="f-orange" data-m="2:260,76" style="--dl:0.40s"/>
+        <circle cx="646" cy="168" r="9" class="f-blue" data-m="2:260,-76" style="--dl:0.48s"/>
+        <circle cx="678" cy="168" r="9" class="f-purple" data-m="2:228,0" style="--dl:0.56s"/>
+        <circle cx="582" cy="244" r="9" class="f-orange" data-m="2:324,0" style="--dl:0.64s"/>
+        <circle cx="614" cy="244" r="9" class="f-blue" data-m="2:324,-152" style="--dl:0.72s"/>
+        <circle cx="646" cy="244" r="9" class="f-orange" data-m="2:292,0" style="--dl:0.80s"/>
+        <circle cx="678" cy="244" r="9" class="f-purple" data-m="2:260,-76" style="--dl:0.88s"/>
+        <text x="760" y="290" class="mid xs b tx-red" data-in="3">stage boundary: a new stage starts here</text>
       </svg>
-      <figcaption>Each color is one key. In this example, the shuffle moves all rows of one key into one partition.</figcaption>
+      <ol class="anim-steps">
+        <li>Three input partitions. Each color is one key, for example one region.</li>
+        <li><b>Narrow</b> (<code>filter</code>): each partition works alone, and its rows stay in it. Here the filter removes the purple rows.</li>
+        <li>On the right, the same input goes into a <b>wide</b> step (<code>groupBy</code>). All rows of one key must go to the same partition. Rows move over the network. This is a <b>shuffle</b>.</li>
+        <li>Now each key is in one partition. A shuffle is a <b>stage</b> boundary: Spark runs the steps before it in one stage, and the steps after it in the next stage.</li>
+      </ol>
+      <figcaption>Narrow steps keep rows in their partition. Wide steps move rows over the network, so they cost more.</figcaption>
     </figure>
     <div class="grid2">
       <div class="card c-green"><h4>Narrow · no shuffle</h4><div class="chips"><span class="chip c-green">select</span><span class="chip c-green">filter</span><span class="chip c-green">withColumn</span><span class="chip c-green">union</span><span class="chip c-green">coalesce</span><span class="chip c-green">sample</span><span class="chip c-green">mapInPandas</span></div></div>
@@ -1645,24 +1825,76 @@ spark.catalog.listTables()</pre>
       <div class="w how"><p>Call <code>df.explain(mode="formatted")</code>. Read the physical plan from the bottom (scan) to the top (result).</p></div>
       <div class="w benefit"><p>You see if Spark pushes filters to the source, which join method it uses, and where it shuffles.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 260" role="img" aria-label="Catalyst pipeline from your code to execution">
-        <rect x="20" y="20" width="210" height="80" rx="10" class="bx-blue"/><text x="125" y="52" class="mid sm b">Your code</text><text x="125" y="76" class="mid xs">DataFrame API or SQL</text>
-        <path d="M232 60H266" class="ln" marker-end="url(#ah-gray)"/>
-        <rect x="270" y="20" width="210" height="80" rx="10" class="bx-gray"/><text x="375" y="52" class="mid sm b">Unresolved logical plan</text><text x="375" y="76" class="mid xs">what you asked for</text>
-        <path d="M482 60H516" class="ln" marker-end="url(#ah-gray)"/>
-        <rect x="520" y="20" width="210" height="80" rx="10" class="bx-purple"/><text x="625" y="52" class="mid sm b">Analyzed logical plan</text><text x="625" y="76" class="mid xs">names and types checked</text>
-        <path d="M732 60H766" class="ln" marker-end="url(#ah-gray)"/>
-        <rect x="770" y="20" width="210" height="80" rx="10" class="bx-purple"/><text x="875" y="46" class="mid sm b">Optimized logical plan</text><text x="875" y="68" class="mid xs">filter pushdown,</text><text x="875" y="86" class="mid xs">column pruning, and more</text>
-        <path d="M875 102V156" class="ln" marker-end="url(#ah-gray)"/>
-        <rect x="770" y="160" width="210" height="80" rx="10" class="bx-orange"/><text x="875" y="192" class="mid sm b">Physical plans</text><text x="875" y="216" class="mid xs">join and scan strategies</text>
-        <path d="M768 200H734" class="ln" marker-end="url(#ah-gray)"/>
-        <rect x="520" y="160" width="210" height="80" rx="10" class="bx-orange"/><text x="625" y="192" class="mid sm b">Selected plan</text><text x="625" y="216" class="mid xs">cost model selects one</text>
-        <path d="M518 200H484" class="ln" marker-end="url(#ah-gray)"/>
-        <rect x="270" y="160" width="210" height="80" rx="10" class="bx-green"/><text x="375" y="192" class="mid sm b">Code generation</text><text x="375" y="216" class="mid xs">whole-stage Java code</text>
-        <path d="M268 200H234" class="ln" marker-end="url(#ah-gray)"/>
-        <rect x="20" y="160" width="210" height="80" rx="10" class="bx-green"/><text x="125" y="192" class="mid sm b">Run</text><text x="125" y="216" class="mid xs">tasks on executors</text>
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 400" role="img" aria-label="Animation: Catalyst changes a query into an unresolved plan, an analyzed plan, an optimized plan with the filter below the join, a physical plan, and generated code">
+        <g data-c="0:a-cur;1:"><rect x="14" y="14" width="148" height="44" rx="8" class="bx-blue"/><text x="88" y="42" class="mid sm">Your code</text></g>
+        <g data-c="0:a-dim;1:a-cur;2:"><rect x="178" y="14" width="148" height="44" rx="8" class="bx-gray"/><text x="252" y="42" class="mid sm">Unresolved plan</text></g>
+        <g data-c="0:a-dim;2:a-cur;3:"><rect x="342" y="14" width="148" height="44" rx="8" class="bx-purple"/><text x="416" y="42" class="mid sm">Analyzed plan</text></g>
+        <g data-c="0:a-dim;3:a-cur;4:"><rect x="506" y="14" width="148" height="44" rx="8" class="bx-purple"/><text x="580" y="42" class="mid sm">Optimized plan</text></g>
+        <g data-c="0:a-dim;4:a-cur;5:"><rect x="670" y="14" width="148" height="44" rx="8" class="bx-orange"/><text x="744" y="42" class="mid sm">Physical plan</text></g>
+        <g data-c="0:a-dim;5:a-cur"><rect x="834" y="14" width="152" height="44" rx="8" class="bx-green"/><text x="910" y="42" class="mid sm">Code and run</text></g>
+        <path d="M164 30L172 36L164 42M328 30L336 36L328 42M492 30L500 36L492 42M656 30L664 36L656 42M820 30L828 36L820 42" class="ln thin"/>
+        <rect x="14" y="84" width="330" height="128" rx="10" class="bx-blue" data-c="0:a-cur;1:"/>
+        <text x="30" y="114" class="mono">orders</text>
+        <text x="30" y="140" class="mono" style="white-space:pre">  .join(customers, "cid")</text>
+        <text x="30" y="166" class="mono" style="white-space:pre">  .filter("country = 'IN'")</text>
+        <text x="30" y="192" class="mono" style="white-space:pre">  .select("name", "amount")</text>
+        <text x="30" y="240" class="xs mut" data-in="1" data-out="2">' = the name is not checked yet</text>
+        <text x="30" y="240" class="xs b tx-green" data-in="3" data-out="4">green = changed by the optimizer</text>
+        <g data-in="1" data-out="3">
+          <path d="M650 136V166M650 210V240M610 284L495 320M690 284L805 320" class="ln thin"/>
+        </g>
+        <g data-in="3">
+          <path d="M495 320L610 210M805 320V288M805 244L690 210M650 166V136" class="ln thin" data-c="5:a-flow"/>
+        </g>
+        <g data-in="1">
+          <rect x="535" y="92" width="230" height="44" rx="8" class="bx-gray" data-c="2:a-bxpurple;4:a-bxorange;5:a-bxgreen"/>
+          <text x="650" y="111" class="mid sm b">Project</text>
+          <text x="650" y="129" class="mid xs mono" data-out="2">'name, 'amount</text>
+          <text x="650" y="129" class="mid xs mono" data-in="2">name, amount</text>
+        </g>
+        <g data-in="1" data-m="3:0,-74">
+          <rect x="535" y="240" width="230" height="44" rx="8" class="bx-gray" data-c="2:a-bxpurple;4:a-bxorange;5:a-bxgreen"/>
+          <text x="650" y="259" class="mid sm b" data-out="4">Join</text>
+          <text x="650" y="259" class="mid sm b tx-orange" data-in="4">BroadcastHashJoin</text>
+          <text x="650" y="277" class="mid xs mono" data-out="2">'cid = 'cid</text>
+          <text x="650" y="277" class="mid xs mono" data-in="2">cid = cid</text>
+        </g>
+        <g data-in="1" data-m="3:155,78">
+          <rect x="535" y="166" width="230" height="44" rx="8" class="bx-gray" data-c="2:a-bxpurple;3:a-bxgreen;4:a-bxorange;5:a-bxgreen"/>
+          <text x="650" y="185" class="mid sm b">Filter</text>
+          <text x="650" y="203" class="mid xs mono" data-out="2">'country = 'IN'</text>
+          <text x="650" y="203" class="mid xs mono" data-in="2">country = 'IN'</text>
+        </g>
+        <text x="682" y="272" class="end xs b tx-green" data-in="3" data-out="4" style="--od:1s">filter moved down</text>
+        <g data-in="1">
+          <rect x="380" y="320" width="230" height="44" rx="8" class="bx-gray" data-c="2:a-bxpurple;3:a-bxgreen;4:a-bxorange;5:a-bxgreen"/>
+          <text x="495" y="339" class="mid sm b" data-out="2">'UnresolvedRelation</text>
+          <text x="495" y="339" class="mid sm b" data-in="2" data-out="4">Relation orders</text>
+          <text x="495" y="339" class="mid sm b" data-in="4">FileScan parquet</text>
+          <text x="495" y="357" class="mid xs mono" data-out="2">orders</text>
+          <text x="495" y="357" class="mid xs mono" data-in="2" data-out="3">all columns</text>
+          <text x="495" y="357" class="mid xs mono" data-in="3" data-out="4">cid, amount</text>
+          <text x="495" y="357" class="mid xs mono" data-in="4">orders [cid, amount]</text>
+          <rect x="690" y="320" width="230" height="44" rx="8" class="bx-gray" data-c="2:a-bxpurple;3:a-bxgreen;4:a-bxorange;5:a-bxgreen"/>
+          <text x="805" y="339" class="mid sm b" data-out="2">'UnresolvedRelation</text>
+          <text x="805" y="339" class="mid sm b" data-in="2" data-out="4">Relation customers</text>
+          <text x="805" y="339" class="mid sm b" data-in="4">FileScan parquet</text>
+          <text x="805" y="357" class="mid xs mono" data-out="2">customers</text>
+          <text x="805" y="357" class="mid xs mono" data-in="2" data-out="3">all columns</text>
+          <text x="805" y="357" class="mid xs mono" data-in="3" data-out="4">cid, name, country</text>
+          <text x="805" y="357" class="mid xs mono" data-in="4" style="font-size:12px">PushedFilters: country='IN'</text>
+        </g>
+        <text x="650" y="392" class="mid xs mut" data-in="5">read the plan from the bottom up</text>
       </svg>
+      <ol class="anim-steps">
+        <li>You write a query. Spark does not run it. It only builds a plan.</li>
+        <li><b>Unresolved logical plan</b>: a tree of steps. Spark has not checked the table and column names yet.</li>
+        <li><b>Analyzer</b>: Spark checks the table and column names against the catalog (the list of known tables) and adds the data types. A wrong column name fails here.</li>
+        <li><b>Optimizer</b>: Spark moves the filter below the join and reads only the necessary columns. Less data goes into the join.</li>
+        <li><b>Planner</b>: Spark selects how to run each step. The customers table is small, so Spark selects a broadcast hash join.</li>
+        <li><b>Code generation</b>: Spark makes Java code for groups of steps. When you call an action, the executors run this code. Data flows from the scans up to the result.</li>
+      </ol>
       <figcaption>Catalyst plans the work in the driver. With AQE on, Spark can change the plan again while the query runs.</figcaption>
     </figure>
     <pre class="code" data-lang="python">q = df.filter("amount &gt; 100").groupBy("region").sum("amount")
@@ -1764,6 +1996,54 @@ df.write.bucketBy(16, "customer_id").sortBy("customer_id").saveAsTable("db.order
       <div class="w how"><p>Call <code>df.cache()</code> or <code>df.persist(level)</code>. Run an action to fill it. Call <code>unpersist()</code> at the end.</p></div>
       <div class="w benefit"><p>Later actions do not read the source and calculate all the steps again.</p></div>
     </div>
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 290" role="img" aria-label="Animation: the first action reads the files and fills the cache. Later actions read from the cache. unpersist frees the memory.">
+        <g data-c="2:a-dim">
+          <rect x="20" y="112" width="140" height="56" rx="10" class="bx-yellow"/><text x="90" y="145" class="mid sm b">Parquet files</text>
+          <path d="M162 140H196" class="ln" marker-end="url(#ah-gray)"/>
+          <rect x="200" y="112" width="120" height="56" rx="10" class="bx-blue"/><text x="260" y="145" class="mid mono">filter</text>
+          <path d="M322 140H356" class="ln" marker-end="url(#ah-gray)"/>
+          <rect x="360" y="112" width="140" height="56" rx="10" class="bx-blue"/><text x="430" y="145" class="mid mono">withColumn</text>
+          <path d="M502 140H546" class="ln" marker-end="url(#ah-gray)"/>
+        </g>
+        <text x="260" y="206" class="mid sm b tx-red" data-in="1" data-out="2">reads the files and runs all the steps</text>
+        <text x="260" y="206" class="mid sm b tx-green" data-in="2" data-out="4">skipped: no file read, no new calculation</text>
+        <rect x="550" y="60" width="170" height="160" rx="12" class="bx" style="stroke-dasharray:6 5"/>
+        <text x="635" y="84" class="mid mono b">cache()</text>
+        <text x="635" y="150" class="mid xs mut" data-out="1">marked, still empty</text>
+        <g data-in="1" data-out="4" style="--od:1.3s">
+          <rect x="566" y="100" width="138" height="30" rx="6" class="bx-yellow"/><text x="635" y="120" class="mid xs">partition 1</text>
+          <rect x="566" y="136" width="138" height="30" rx="6" class="bx-yellow"/><text x="635" y="156" class="mid xs">partition 2</text>
+          <rect x="566" y="172" width="138" height="30" rx="6" class="bx-yellow"/><text x="635" y="192" class="mid xs">partition 3</text>
+        </g>
+        <text x="635" y="150" class="mid xs b tx-green" data-in="4">memory is free</text>
+        <text x="635" y="244" class="mid xs mut">executor memory</text>
+        <path d="M722 128L796 62M722 140H796M722 152L796 218" class="ln"/>
+        <rect x="800" y="30" width="180" height="56" rx="10" class="bx-orange" data-c="1:a-cur;2:"/><text x="890" y="55" class="mid mono">count()</text><text x="890" y="76" class="mid xs mut">action 1</text>
+        <rect x="800" y="112" width="180" height="56" rx="10" class="bx-orange" data-c="2:a-cur;3:"/><text x="890" y="137" class="mid mono">show()</text><text x="890" y="158" class="mid xs mut">action 2</text>
+        <rect x="800" y="194" width="180" height="56" rx="10" class="bx-orange" data-c="3:a-cur;4:"/><text x="890" y="219" class="mid mono">show()</text><text x="890" y="240" class="mid xs mut">action 3</text>
+        <text x="962" y="62" class="end b tx-green" data-in="1" style="--od:2.6s">✓</text>
+        <text x="962" y="144" class="end b tx-green" data-in="2" style="--od:1.4s">✓</text>
+        <text x="962" y="226" class="end b tx-green" data-in="3" style="--od:1.4s">✓</text>
+        <text x="635" y="274" class="mid mono b tx-green" data-in="4">unpersist()</text>
+        <circle cx="90" cy="140" r="10" class="pk f-yellow" style="--tx:545px;--ty:0px" data-c="1:a-trip;2:"/>
+        <circle cx="90" cy="140" r="10" class="pk f-yellow" style="--tx:545px;--ty:-36px;--dl:.25s" data-c="1:a-trip;2:"/>
+        <circle cx="90" cy="140" r="10" class="pk f-yellow" style="--tx:545px;--ty:36px;--dl:.5s" data-c="1:a-trip;2:"/>
+        <circle cx="722" cy="128" r="10" class="pk f-green" style="--tx:74px;--ty:-66px;--dl:1.3s" data-c="1:a-trip;2:"/>
+        <circle cx="722" cy="140" r="10" class="pk f-green" style="--tx:74px;--ty:0px" data-c="2:a-trip;3:"/>
+        <circle cx="722" cy="140" r="10" class="pk f-green" style="--tx:74px;--ty:0px;--dl:.3s" data-c="2:a-trip;3:"/>
+        <circle cx="722" cy="152" r="10" class="pk f-green" style="--tx:74px;--ty:66px" data-c="3:a-trip;4:"/>
+        <circle cx="722" cy="152" r="10" class="pk f-green" style="--tx:74px;--ty:66px;--dl:.3s" data-c="3:a-trip;4:"/>
+      </svg>
+      <ol class="anim-steps">
+        <li><code>df.cache()</code> is lazy. Spark only marks the DataFrame. It stores nothing yet.</li>
+        <li>The 1st action, <code>count()</code>, reads the files and runs all the steps. Spark keeps the result in executor memory, and on disk if it does not fit.</li>
+        <li>The 2nd action reads from the cache. Spark does not read the files or run the steps again.</li>
+        <li>The 3rd action also reads from the cache. If Spark loses a cached partition, it calculates only that partition again.</li>
+        <li><code>unpersist()</code> removes the cached data from memory and disk. Call it when you do not need the data.</li>
+      </ol>
+      <figcaption>The first action does all the work. The next actions use the cached result.</figcaption>
+    </figure>
     <figure class="viz">
       <svg class="d" viewBox="0 48 1000 222" role="img" aria-label="Decision flowchart for cache and checkpoint">
         <rect x="20" y="105" width="150" height="56" rx="10" class="bx-gray"/><text x="95" y="130" class="mid sm b">A DataFrame</text><text x="95" y="150" class="mid xs">with many steps</text>
@@ -1815,36 +2095,70 @@ state = state.localCheckpoint()     # faster, executor storage, not fault-tolera
       <div class="w how"><p>Let Spark broadcast small tables, or use <code>sf.broadcast(df)</code> or a hint. Check the result with <code>explain()</code>.</p></div>
       <div class="w benefit"><p>A broadcast join does not shuffle the large table, so it saves network and disk work.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 318" role="img" aria-label="Broadcast hash join copies the small table to each executor; sort merge join shuffles both tables">
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 318" role="img" aria-label="Animation: a broadcast hash join copies the small table to each executor. A sort merge join shuffles both tables by key, then sorts and merges.">
         <text x="245" y="24" class="mid b tx-green">Broadcast hash join</text>
         <text x="245" y="44" class="mid xs mut">small table · 10 MB or less by default</text>
         <rect x="170" y="60" width="150" height="44" rx="8" class="bx-yellow"/><text x="245" y="87" class="mid sm b">small table</text>
         <rect x="20" y="160" width="140" height="120" rx="10" class="bx-green"/><text x="90" y="182" class="mid xs b">Executor 1</text>
         <rect x="175" y="160" width="140" height="120" rx="10" class="bx-green"/><text x="245" y="182" class="mid xs b">Executor 2</text>
         <rect x="330" y="160" width="140" height="120" rx="10" class="bx-green"/><text x="400" y="182" class="mid xs b">Executor 3</text>
-        <rect x="35" y="194" width="110" height="28" rx="5" class="bx-yellow"/><text x="90" y="213" class="mid xs">copy</text>
-        <rect x="190" y="194" width="110" height="28" rx="5" class="bx-yellow"/><text x="245" y="213" class="mid xs">copy</text>
-        <rect x="345" y="194" width="110" height="28" rx="5" class="bx-yellow"/><text x="400" y="213" class="mid xs">copy</text>
-        <rect x="35" y="234" width="110" height="34" rx="5" class="bx-blue"/><text x="90" y="256" class="mid xs">large · part 1</text>
-        <rect x="190" y="234" width="110" height="34" rx="5" class="bx-blue"/><text x="245" y="256" class="mid xs">large · part 2</text>
-        <rect x="345" y="234" width="110" height="34" rx="5" class="bx-blue"/><text x="400" y="256" class="mid xs">large · part 3</text>
-        <path d="M215 106L100 154" class="ln yellow" marker-end="url(#ah-yellow)"/>
-        <path d="M245 106V154" class="ln yellow" marker-end="url(#ah-yellow)"/>
-        <path d="M275 106L390 154" class="ln yellow" marker-end="url(#ah-yellow)"/>
-        <text x="245" y="306" class="mid sm b tx-green">The large table does not move.</text>
+        <g data-in="1" style="--od:1.2s">
+          <rect x="35" y="194" width="110" height="28" rx="5" class="bx-yellow"/><text x="90" y="213" class="mid xs">copy</text>
+          <rect x="190" y="194" width="110" height="28" rx="5" class="bx-yellow"/><text x="245" y="213" class="mid xs">copy</text>
+          <rect x="345" y="194" width="110" height="28" rx="5" class="bx-yellow"/><text x="400" y="213" class="mid xs">copy</text>
+        </g>
+        <g data-c="2:a-run;3:a-ok">
+          <rect x="35" y="234" width="110" height="34" rx="5" class="bx-blue"/><text x="90" y="256" class="mid xs">large · part 1</text>
+          <rect x="190" y="234" width="110" height="34" rx="5" class="bx-blue"/><text x="245" y="256" class="mid xs">large · part 2</text>
+          <rect x="345" y="234" width="110" height="34" rx="5" class="bx-blue"/><text x="400" y="256" class="mid xs">large · part 3</text>
+        </g>
+        <g data-in="1">
+          <path d="M215 106L100 154" class="ln yellow" marker-end="url(#ah-yellow)"/>
+          <path d="M245 106V154" class="ln yellow" marker-end="url(#ah-yellow)"/>
+          <path d="M275 106L390 154" class="ln yellow" marker-end="url(#ah-yellow)"/>
+        </g>
+        <text x="245" y="306" class="mid sm b tx-green" data-in="2">The large table does not move.</text>
         <path d="M500 14V310" class="ln dash thin"/>
-        <text x="755" y="24" class="mid b tx-red">Sort merge join</text>
-        <text x="755" y="44" class="mid xs mut">two large tables · the default</text>
+        <g data-c="0:a-dim;3:">
+          <text x="755" y="24" class="mid b tx-red">Sort merge join</text>
+          <text x="755" y="44" class="mid xs mut">two large tables · the default</text>
+        </g>
         <rect x="540" y="60" width="180" height="40" rx="8" class="bx-blue"/><text x="630" y="85" class="mid sm">orders (large)</text>
         <rect x="790" y="60" width="180" height="40" rx="8" class="bx-purple"/><text x="880" y="85" class="mid sm">customers (large)</text>
-        <path d="M600 102L620 186M630 102L760 186M660 102L900 186M820 102L640 186M880 102L780 186M940 102L910 186" class="ln red thin"/>
-        <text x="755" y="306" class="mid sm b tx-red">Both tables are shuffled by key.</text>
-        <rect x="560" y="190" width="130" height="84" rx="10" class="bx-red"/><text x="625" y="216" class="mid xs b">keys A–H</text><text x="625" y="238" class="mid xs">sort</text><text x="625" y="258" class="mid xs">merge</text>
-        <rect x="705" y="190" width="130" height="84" rx="10" class="bx-red"/><text x="770" y="216" class="mid xs b">keys I–P</text><text x="770" y="238" class="mid xs">sort</text><text x="770" y="258" class="mid xs">merge</text>
-        <rect x="850" y="190" width="130" height="84" rx="10" class="bx-red"/><text x="915" y="216" class="mid xs b">keys Q–Z</text><text x="915" y="238" class="mid xs">sort</text><text x="915" y="258" class="mid xs">merge</text>
+        <path d="M600 102L620 186M630 102L760 186M660 102L900 186M820 102L640 186M880 102L780 186M940 102L910 186" class="ln red thin" data-in="3" data-c="3:a-flow;4:"/>
+        <text x="755" y="306" class="mid sm b tx-red" data-in="4">Spark shuffles both tables by key.</text>
+        <rect x="560" y="190" width="130" height="84" rx="10" class="bx-red"/><text x="625" y="216" class="mid xs b">key group 1</text>
+        <rect x="705" y="190" width="130" height="84" rx="10" class="bx-red"/><text x="770" y="216" class="mid xs b">key group 2</text>
+        <rect x="850" y="190" width="130" height="84" rx="10" class="bx-red"/><text x="915" y="216" class="mid xs b">key group 3</text>
+        <g data-in="4">
+          <text x="625" y="264" class="mid xs b">sort, then merge</text>
+          <text x="770" y="264" class="mid xs b">sort, then merge</text>
+          <text x="915" y="264" class="mid xs b">sort, then merge</text>
+        </g>
+        <g data-in="3" style="--od:1.4s">
+          <circle cx="600" cy="238" r="6" class="f-blue"/><circle cx="616" cy="238" r="6" class="f-blue"/><circle cx="634" cy="238" r="6" class="f-purple"/><circle cx="650" cy="238" r="6" class="f-purple"/>
+          <circle cx="745" cy="238" r="6" class="f-blue"/><circle cx="761" cy="238" r="6" class="f-blue"/><circle cx="779" cy="238" r="6" class="f-purple"/><circle cx="795" cy="238" r="6" class="f-purple"/>
+          <circle cx="890" cy="238" r="6" class="f-blue"/><circle cx="906" cy="238" r="6" class="f-blue"/><circle cx="924" cy="238" r="6" class="f-purple"/><circle cx="940" cy="238" r="6" class="f-purple"/>
+        </g>
+        <circle cx="245" cy="82" r="10" class="pk f-yellow" style="--tx:-155px;--ty:126px" data-c="1:a-trip;2:"/>
+        <circle cx="245" cy="82" r="10" class="pk f-yellow" style="--tx:0px;--ty:126px;--dl:.15s" data-c="1:a-trip;2:"/>
+        <circle cx="245" cy="82" r="10" class="pk f-yellow" style="--tx:155px;--ty:126px;--dl:.3s" data-c="1:a-trip;2:"/>
+        <circle cx="610" cy="100" r="8" class="pk f-blue" style="--tx:-2px;--ty:138px" data-c="3:a-trip;4:"/>
+        <circle cx="640" cy="100" r="8" class="pk f-blue" style="--tx:128px;--ty:138px;--dl:.2s" data-c="3:a-trip;4:"/>
+        <circle cx="670" cy="100" r="8" class="pk f-blue" style="--tx:244px;--ty:138px;--dl:.4s" data-c="3:a-trip;4:"/>
+        <circle cx="820" cy="100" r="8" class="pk f-purple" style="--tx:-182px;--ty:138px;--dl:.1s" data-c="3:a-trip;4:"/>
+        <circle cx="880" cy="100" r="8" class="pk f-purple" style="--tx:-96px;--ty:138px;--dl:.3s" data-c="3:a-trip;4:"/>
+        <circle cx="930" cy="100" r="8" class="pk f-purple" style="--tx:-6px;--ty:138px;--dl:.5s" data-c="3:a-trip;4:"/>
       </svg>
-      <figcaption>Broadcast hash join (left) and sort merge join (right).</figcaption>
+      <ol class="anim-steps">
+        <li>Two ways to join. Left: a small table and a large table. Right: two large tables.</li>
+        <li><b>Broadcast</b>: the driver collects the small table. Then Spark sends a full copy to each executor.</li>
+        <li>Each executor joins its part of the large table with its copy. No shuffle is necessary.</li>
+        <li><b>Sort merge</b>: Spark shuffles both tables by the join key. Rows with the same key go to the same partition.</li>
+        <li>Each partition sorts its rows by key. Then Spark reads the two sorted sides together and joins the rows with equal keys.</li>
+      </ol>
+      <figcaption>In <code>explain()</code> output, these joins show as <code>BroadcastHashJoin</code> and <code>SortMergeJoin</code>.</figcaption>
     </figure>
     <div class="tw"><table class="t">
       <tr><th>Strategy</th><th>When Spark uses it</th><th>Shuffle</th><th>Hint</th></tr>
@@ -1876,33 +2190,47 @@ FROM orders o JOIN countries c ON o.country_code = c.code</pre>
       <div class="w how"><p>Keep <code>spark.sql.adaptive.enabled</code> set to true. Change the target partition size only if necessary.</p></div>
       <div class="w benefit"><p>You get fewer tiny tasks, better join methods, and split skewed partitions with no code change.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 270" role="img" aria-label="Three AQE features: coalesce small partitions, switch to broadcast join, split skewed partitions">
-        <text x="160" y="24" class="mid b tx-blue">1 · Combine small partitions</text>
-        <rect x="20" y="170" width="22" height="20" class="f-gray"/><rect x="48" y="150" width="22" height="40" class="f-gray"/><rect x="76" y="176" width="22" height="14" class="f-gray"/><rect x="104" y="160" width="22" height="30" class="f-gray"/>
-        <rect x="132" y="172" width="22" height="18" class="f-gray"/><rect x="160" y="140" width="22" height="50" class="f-gray"/><rect x="188" y="178" width="22" height="12" class="f-gray"/><rect x="216" y="166" width="22" height="24" class="f-gray"/>
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 270" role="img" aria-label="Animation: AQE combines small partitions, changes a sort merge join to a broadcast join, and splits a skewed partition">
+        <text x="160" y="24" class="mid b tx-blue" data-c="0:a-dim;1:">1 · Combine small partitions</text>
+        <g aria-hidden="true"><rect x="20" y="170" width="22" height="20" class="f-gray" opacity=".2"/><rect x="48" y="150" width="22" height="40" class="f-gray" opacity=".2"/><rect x="76" y="176" width="22" height="14" class="f-gray" opacity=".2"/><rect x="104" y="160" width="22" height="30" class="f-gray" opacity=".2"/><rect x="132" y="172" width="22" height="18" class="f-gray" opacity=".2"/><rect x="160" y="140" width="22" height="50" class="f-gray" opacity=".2"/><rect x="188" y="178" width="22" height="12" class="f-gray" opacity=".2"/><rect x="216" y="166" width="22" height="24" class="f-gray" opacity=".2"/></g>
+        <rect x="20" y="170" width="22" height="20" class="f-gray" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.00s;--cd:1.10s" data-m="1:260,0" data-c="1:a-blue"/>
+        <rect x="48" y="150" width="22" height="40" class="f-gray" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.08s;--cd:1.18s" data-m="1:232,-20" data-c="1:a-blue"/>
+        <rect x="76" y="176" width="22" height="14" class="f-gray" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.16s;--cd:1.26s" data-m="1:204,-60" data-c="1:a-blue"/>
+        <rect x="104" y="160" width="22" height="30" class="f-gray" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.24s;--cd:1.34s" data-m="1:176,-74" data-c="1:a-blue"/>
+        <rect x="132" y="172" width="22" height="18" class="f-gray" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.32s;--cd:1.42s" data-m="1:174,0" data-c="1:a-blue"/>
+        <rect x="160" y="140" width="22" height="50" class="f-gray" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.40s;--cd:1.50s" data-m="1:146,-18" data-c="1:a-blue"/>
+        <rect x="188" y="178" width="22" height="12" class="f-gray" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.48s;--cd:1.58s" data-m="1:118,-68" data-c="1:a-blue"/>
+        <rect x="216" y="166" width="22" height="24" class="f-gray" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.56s;--cd:1.66s" data-m="1:90,-80" data-c="1:a-blue"/>
         <text x="130" y="210" class="mid xs mut">8 small partitions</text>
-        <path d="M250 165H272" class="ln blue" marker-end="url(#ah-blue)"/>
-        <rect x="280" y="100" width="22" height="90" class="f-blue"/><rect x="306" y="104" width="22" height="86" class="f-blue"/>
-        <text x="292" y="210" class="mid xs mut">2 tasks</text>
+        <path d="M250 205H272" class="ln blue" marker-end="url(#ah-blue)" data-in="1"/>
+        <text x="304" y="210" class="mid xs b tx-blue" data-in="1" style="--od:1.4s">2 tasks</text>
         <path d="M335 14V222" class="ln dash thin"/>
-        <text x="500" y="24" class="mid b tx-green">2 · Switch to broadcast join</text>
-        <rect x="370" y="60" width="120" height="44" rx="8" class="bx-red"/><text x="430" y="87" class="mid sm">SortMerge</text>
-        <path d="M492 82H516" class="ln green" marker-end="url(#ah-green)"/>
-        <rect x="520" y="60" width="120" height="44" rx="8" class="bx-green"/><text x="580" y="87" class="mid sm">Broadcast</text>
-        <text x="500" y="140" class="mid sm">After a filter, one side</text>
-        <text x="500" y="162" class="mid sm">is only 3 MB at run time.</text>
-        <text x="500" y="196" class="mid xs mut">The plan estimate was 2 GB.</text>
+        <text x="500" y="24" class="mid b tx-green" data-c="0:a-dim;2:">2 · Switch to broadcast join</text>
+        <rect x="370" y="60" width="120" height="44" rx="8" class="bx-red" data-c="2:a-no"/><text x="430" y="87" class="mid sm" data-c="2:a-gray">SortMerge</text>
+        <g data-in="2" style="--od:.6s"><path d="M492 82H516" class="ln green" marker-end="url(#ah-green)"/>
+        <rect x="520" y="60" width="120" height="44" rx="8" class="bx-green"/><text x="580" y="87" class="mid sm">Broadcast</text></g>
+        <text x="500" y="140" class="mid sm">The plan estimate was 2 GB.</text>
+        <text x="500" y="168" class="mid sm b tx-green" data-in="2">After a filter, the real size</text>
+        <text x="500" y="190" class="mid sm b tx-green" data-in="2">is only 3 MB.</text>
         <path d="M665 14V222" class="ln dash thin"/>
-        <text x="832" y="24" class="mid b tx-orange">3 · Split skewed partitions</text>
-        <rect x="690" y="40" width="30" height="150" class="f-red"/><rect x="726" y="160" width="30" height="30" class="f-gray"/><rect x="762" y="166" width="30" height="24" class="f-gray"/>
+        <text x="832" y="24" class="mid b tx-orange" data-c="0:a-dim;3:">3 · Split skewed partitions</text>
+        <rect x="690" y="40" width="30" height="150" class="f-red" opacity=".2" aria-hidden="true"/>
+        <rect x="690" y="40" width="30" height="50" class="f-red" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.00s;--cd:1.00s" data-m="3:140,100" data-c="3:a-orange"/>
+        <rect x="690" y="90" width="30" height="50" class="f-red" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.12s;--cd:1.12s" data-m="3:176,50" data-c="3:a-orange"/>
+        <rect x="690" y="140" width="30" height="50" class="f-red" style="stroke:var(--bg2);stroke-width:1.5;--dl:0.24s;--cd:1.24s" data-m="3:212,0" data-c="3:a-orange"/>
+        <rect x="726" y="160" width="30" height="30" class="f-gray"/><rect x="762" y="166" width="30" height="24" class="f-gray"/>
         <text x="742" y="210" class="mid xs mut">1 huge partition</text>
-        <path d="M800 165H822" class="ln orange" marker-end="url(#ah-orange)"/>
-        <rect x="830" y="140" width="30" height="50" class="f-orange"/><rect x="866" y="140" width="30" height="50" class="f-orange"/><rect x="902" y="140" width="30" height="50" class="f-orange"/>
-        <rect x="938" y="160" width="24" height="30" class="f-gray"/>
-        <text x="896" y="210" class="mid xs mut">split into 3 tasks</text>
+        <path d="M800 205H822" class="ln orange" marker-end="url(#ah-orange)" data-in="3"/>
+        <text x="896" y="210" class="mid xs b tx-orange" data-in="3" style="--od:1.4s">split into 3 tasks</text>
         <text x="500" y="252" class="mid sm mut">Spark decides after each shuffle, with the real data sizes.</text>
       </svg>
+      <ol class="anim-steps">
+        <li>A shuffle stage ends. Now Spark knows the real size of each shuffle partition, and AQE can change the rest of the plan.</li>
+        <li>Many partitions are very small. AQE combines neighbor partitions into fewer tasks.</li>
+        <li>The plan estimated 2 GB for one join side. After a filter, it is only 3 MB. AQE changes the sort merge join to a broadcast join.</li>
+        <li>In a different sort merge join, one partition is much larger than the others (<b>skew</b>). AQE splits it into smaller tasks of similar size.</li>
+      </ol>
       <figcaption>The three main AQE features. You can see the final plan in the SQL tab of the Spark UI (<code>isFinalPlan=true</code>).</figcaption>
     </figure>
     <div class="tw"><table class="t">
@@ -1930,6 +2258,65 @@ spark.conf.set("spark.sql.shuffle.partitions", "400")    # start high: AQE combi
       <div class="w how"><p>Put <code>@udf</code> or <code>@pandas_udf</code> on a function and give the return type.</p></div>
       <div class="w benefit"><p>You can use any Python code and library on distributed data.</p></div>
     </div>
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 270" role="img" aria-label="Animation: a built-in function stays in the JVM. A Python UDF sends rows to a Python worker and back. A pandas UDF sends whole Arrow batches.">
+        <rect x="20" y="30" width="380" height="210" rx="12" class="bx-green"/><text x="210" y="56" class="mid b">Executor (JVM)</text>
+        <rect x="600" y="30" width="380" height="210" rx="12" class="bx-gray" data-c="0:a-dim;1:"/><text x="790" y="56" class="mid b" data-c="0:a-dim;1:">Python worker process</text>
+        <text x="89" y="80" class="mid xs mut">input</text><text x="331" y="80" class="mid xs mut">output</text>
+        <rect x="44" y="90" width="90" height="24" rx="5" class="bx-blue"/><text x="89" y="107" class="mid xs">row 1</text>
+        <rect x="286" y="90" width="90" height="24" rx="5" class="bx" style="stroke-dasharray:4 4"/>
+        <rect x="44" y="122" width="90" height="24" rx="5" class="bx-blue"/><text x="89" y="139" class="mid xs">row 2</text>
+        <rect x="286" y="122" width="90" height="24" rx="5" class="bx" style="stroke-dasharray:4 4"/>
+        <rect x="44" y="154" width="90" height="24" rx="5" class="bx-blue"/><text x="89" y="171" class="mid xs">row 3</text>
+        <rect x="286" y="154" width="90" height="24" rx="5" class="bx" style="stroke-dasharray:4 4"/>
+        <rect x="44" y="186" width="90" height="24" rx="5" class="bx-blue"/><text x="89" y="203" class="mid xs">row 4</text>
+        <rect x="286" y="186" width="90" height="24" rx="5" class="bx" style="stroke-dasharray:4 4"/>
+        <g data-out="1" style="--od:1.30s"><rect x="286" y="90" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="107" class="mid xs">result 1</text></g>
+        <g data-out="1" style="--od:1.45s"><rect x="286" y="122" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="139" class="mid xs">result 2</text></g>
+        <g data-out="1" style="--od:1.60s"><rect x="286" y="154" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="171" class="mid xs">result 3</text></g>
+        <g data-out="1" style="--od:1.75s"><rect x="286" y="186" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="203" class="mid xs">result 4</text></g>
+        <g data-in="3" data-out="4" style="--od:1.30s"><rect x="286" y="90" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="107" class="mid xs">result 1</text></g>
+        <g data-in="3" data-out="4" style="--od:1.50s"><rect x="286" y="122" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="139" class="mid xs">result 2</text></g>
+        <g data-in="3" data-out="4" style="--od:1.70s"><rect x="286" y="154" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="171" class="mid xs">result 3</text></g>
+        <g data-in="3" data-out="4" style="--od:1.90s"><rect x="286" y="186" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="203" class="mid xs">result 4</text></g>
+        <g data-in="4" style="--od:2.9s"><rect x="286" y="90" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="107" class="mid xs">result 1</text><rect x="286" y="122" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="139" class="mid xs">result 2</text><rect x="286" y="154" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="171" class="mid xs">result 3</text><rect x="286" y="186" width="90" height="24" rx="5" class="bx-green"/><text x="331" y="203" class="mid xs">result 4</text></g>
+        <rect x="150" y="128" width="120" height="44" rx="8" class="bx-blue" data-c="1:a-bxgray"/>
+        <text x="210" y="155" class="mid xs mono" data-out="1">sf.upper()</text>
+        <text x="210" y="148" class="mid xs mut" data-in="1">calls Python</text><text x="210" y="163" class="mid xs mut" data-in="1">for the UDF</text>
+        <g data-in="1"><path d="M402 104H596" class="ln orange" marker-end="url(#ah-orange)"/><text x="500" y="96" class="mid xs b tx-orange">rows to Python</text>
+        <path d="M598 196H404" class="ln orange" marker-end="url(#ah-orange)"/><text x="500" y="216" class="mid xs b tx-orange">results back</text></g>
+        <text x="500" y="150" class="mid xs mut" data-in="1">convert data</text><text x="500" y="166" class="mid xs mut" data-in="1">on both sides</text>
+        <rect x="700" y="120" width="180" height="44" rx="8" class="bx-blue" data-in="1" data-c="2:a-run;3:"/><text x="790" y="147" class="mid xs mono" data-in="1">grade(score)</text>
+        <text x="790" y="200" class="mid sm b tx-orange" data-in="2" data-out="4">4 calls: one for each row</text>
+        <text x="790" y="200" class="mid sm b tx-green" data-in="4" style="--od:1.2s">1 call for the batch</text>
+        <circle cx="134" cy="102" r="8" class="pk f-blue" style="--tx:152px;--ty:0px;--dl:0.00s" data-c="0:a-trip;1:"/>
+        <circle cx="134" cy="134" r="8" class="pk f-blue" style="--tx:152px;--ty:0px;--dl:0.20s" data-c="0:a-trip;1:"/>
+        <circle cx="134" cy="166" r="8" class="pk f-blue" style="--tx:152px;--ty:0px;--dl:0.40s" data-c="0:a-trip;1:"/>
+        <circle cx="134" cy="198" r="8" class="pk f-blue" style="--tx:152px;--ty:0px;--dl:0.60s" data-c="0:a-trip;1:"/>
+        <circle cx="134" cy="102" r="8" class="pk f-blue" style="--tx:500px;--ty:0px;--dl:0.00s" data-c="1:a-trip;2:"/>
+        <circle cx="134" cy="134" r="8" class="pk f-blue" style="--tx:500px;--ty:0px;--dl:0.25s" data-c="1:a-trip;2:"/>
+        <circle cx="134" cy="166" r="8" class="pk f-blue" style="--tx:500px;--ty:0px;--dl:0.50s" data-c="1:a-trip;2:"/>
+        <circle cx="134" cy="198" r="8" class="pk f-blue" style="--tx:500px;--ty:0px;--dl:0.75s" data-c="1:a-trip;2:"/>
+        <circle cx="640" cy="102" r="8" class="pk f-orange" style="--tx:300px;--ty:0px;--dl:0.00s" data-c="2:a-trip;3:"/>
+        <circle cx="640" cy="134" r="8" class="pk f-orange" style="--tx:300px;--ty:0px;--dl:0.30s" data-c="2:a-trip;3:"/>
+        <circle cx="640" cy="166" r="8" class="pk f-orange" style="--tx:300px;--ty:0px;--dl:0.60s" data-c="2:a-trip;3:"/>
+        <circle cx="640" cy="198" r="8" class="pk f-orange" style="--tx:300px;--ty:0px;--dl:0.90s" data-c="2:a-trip;3:"/>
+        <circle cx="940" cy="102" r="8" class="pk f-green" style="--tx:-600px;--ty:0px;--dl:0.00s" data-c="3:a-trip;4:"/>
+        <circle cx="940" cy="134" r="8" class="pk f-green" style="--tx:-600px;--ty:0px;--dl:0.25s" data-c="3:a-trip;4:"/>
+        <circle cx="940" cy="166" r="8" class="pk f-green" style="--tx:-600px;--ty:0px;--dl:0.50s" data-c="3:a-trip;4:"/>
+        <circle cx="940" cy="198" r="8" class="pk f-green" style="--tx:-600px;--ty:0px;--dl:0.75s" data-c="3:a-trip;4:"/>
+        <g class="pk" style="--tx:600px;--ty:0px" data-c="4:a-trip"><rect x="44" y="88" width="90" height="124" rx="8" class="bx-yellow"/><text x="89" y="146" class="mid xs b">Arrow</text><text x="89" y="162" class="mid xs b">batch</text></g>
+        <g class="pk" style="--tx:-570px;--ty:0px;--dl:1.5s" data-c="4:a-trip"><rect x="856" y="88" width="90" height="124" rx="8" class="bx-yellow"/><text x="901" y="146" class="mid xs b">Arrow</text><text x="901" y="162" class="mid xs b">batch</text></g>
+      </svg>
+      <ol class="anim-steps">
+        <li><b>Built-in function</b> (for example <code>sf.upper</code>): the executor JVM processes the rows itself. No data leaves the JVM.</li>
+        <li><b>Python UDF</b>: the JVM sends the rows to a separate Python worker process, in Arrow batches. The data is converted on the way.</li>
+        <li>Python calls your function one time for each row.</li>
+        <li>Python sends the results back to the JVM, and the data is converted again. This round trip is the extra cost of a UDF.</li>
+        <li><b>pandas_udf</b>: Python calls your function one time for each batch. The function gets a pandas Series for each column.</li>
+      </ol>
+      <figcaption>Built-in functions stay in the JVM. A Python UDF is slower because the data goes to Python and back.</figcaption>
+    </figure>
     <div class="ladder">
       <div class="rung"><div class="nm">Built-in functions <code>sf.*</code><small>Run in the JVM. Catalyst understands them.</small></div><div class="bar" style="--c:var(--emph-green);--w:100%">Fastest</div></div>
       <div class="rung"><div class="nm"><code>pandas_udf</code> / <code>arrow_udf</code><small>Vectorized: Arrow batches of rows</small></div><div class="bar" style="--c:var(--emph-blue);--w:72%">Fast</div></div>
@@ -1976,34 +2363,60 @@ spark.sql("SELECT grade(score) FROM results")</pre>
       <div class="w how"><p>Call <code>sc.broadcast(value)</code> and read <code>.value</code> in tasks. Call <code>sc.accumulator(0)</code>, <code>add()</code> in tasks, and read <code>.value</code> on the driver.</p></div>
       <div class="w benefit"><p>A large value does not go with each task. You get counters with no extra job.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 272" role="img" aria-label="Left: the driver broadcasts one copy to each executor. Right: tasks add to an accumulator and the driver reads the total.">
-        <text x="240" y="24" class="mid b tx-purple">Broadcast variable</text>
-        <text x="240" y="44" class="mid xs mut">one read-only copy for each executor</text>
-        <rect x="150" y="58" width="180" height="62" rx="10" class="bx-purple"/>
-        <text x="240" y="83" class="mid sm b">Driver</text><text x="240" y="107" class="mid mono">rates = {...}</text>
-        <path d="M215 122L95 182" class="ln purple" marker-end="url(#ah-purple)"/>
-        <path d="M240 122V182" class="ln purple" marker-end="url(#ah-purple)"/>
-        <path d="M265 122L385 182" class="ln purple" marker-end="url(#ah-purple)"/>
-        <rect x="20" y="186" width="140" height="76" rx="10" class="bx-green"/><text x="90" y="206" class="mid xs b">Executor 1</text>
-        <rect x="32" y="216" width="116" height="34" rx="6" class="bx-yellow"/><text x="90" y="238" class="mid xs">rates copy</text>
-        <rect x="170" y="186" width="140" height="76" rx="10" class="bx-green"/><text x="240" y="206" class="mid xs b">Executor 2</text>
-        <rect x="182" y="216" width="116" height="34" rx="6" class="bx-yellow"/><text x="240" y="238" class="mid xs">rates copy</text>
-        <rect x="320" y="186" width="140" height="76" rx="10" class="bx-green"/><text x="390" y="206" class="mid xs b">Executor 3</text>
-        <rect x="332" y="216" width="116" height="34" rx="6" class="bx-yellow"/><text x="390" y="238" class="mid xs">rates copy</text>
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 272" role="img" aria-label="Animation: the driver sends one read-only copy of a broadcast variable to each executor. Tasks add to an accumulator, and the driver reads the total.">
+        <g data-c="2:a-dim">
+          <text x="240" y="24" class="mid b tx-purple">Broadcast variable</text>
+          <text x="240" y="44" class="mid xs mut">one read-only copy for each executor</text>
+          <rect x="150" y="58" width="180" height="62" rx="10" class="bx-purple"/>
+          <text x="240" y="83" class="mid sm b">Driver</text><text x="240" y="107" class="mid mono">rates = {...}</text>
+          <g data-in="1">
+            <path d="M215 122L95 182" class="ln purple" marker-end="url(#ah-purple)"/>
+            <path d="M240 122V182" class="ln purple" marker-end="url(#ah-purple)"/>
+            <path d="M265 122L385 182" class="ln purple" marker-end="url(#ah-purple)"/>
+          </g>
+          <rect x="20" y="186" width="140" height="76" rx="10" class="bx-green"/><text x="90" y="206" class="mid xs b">Executor 1</text>
+          <rect x="170" y="186" width="140" height="76" rx="10" class="bx-green"/><text x="240" y="206" class="mid xs b">Executor 2</text>
+          <rect x="320" y="186" width="140" height="76" rx="10" class="bx-green"/><text x="390" y="206" class="mid xs b">Executor 3</text>
+          <g data-in="1" style="--od:1.2s">
+            <rect x="32" y="216" width="116" height="34" rx="6" class="bx-yellow"/><text x="90" y="238" class="mid xs">rates copy</text>
+            <rect x="182" y="216" width="116" height="34" rx="6" class="bx-yellow"/><text x="240" y="238" class="mid xs">rates copy</text>
+            <rect x="332" y="216" width="116" height="34" rx="6" class="bx-yellow"/><text x="390" y="238" class="mid xs">rates copy</text>
+          </g>
+        </g>
         <path d="M500 14V262" class="ln dash thin"/>
-        <text x="760" y="24" class="mid b tx-orange">Accumulator</text>
-        <text x="760" y="44" class="mid xs mut">tasks add values · the driver reads the total</text>
-        <rect x="540" y="58" width="130" height="44" rx="8" class="bx-blue"/><text x="605" y="86" class="mid mono">+1</text>
-        <rect x="695" y="58" width="130" height="44" rx="8" class="bx-blue"/><text x="760" y="86" class="mid mono">+3</text>
-        <rect x="850" y="58" width="130" height="44" rx="8" class="bx-blue"/><text x="915" y="86" class="mid mono">+2</text>
-        <text x="760" y="124" class="mid xs mut">tasks on many executors</text>
-        <path d="M620 104L730 180" class="ln orange" marker-end="url(#ah-orange)"/>
-        <path d="M760 130V180" class="ln orange" marker-end="url(#ah-orange)"/>
-        <path d="M900 104L790 180" class="ln orange" marker-end="url(#ah-orange)"/>
-        <rect x="660" y="186" width="200" height="76" rx="10" class="bx-purple"/>
-        <text x="760" y="214" class="mid sm b">Driver</text><text x="760" y="242" class="mid mono">bad.value → 6</text>
+        <g data-c="0:a-dim;2:">
+          <text x="760" y="24" class="mid b tx-orange">Accumulator</text>
+          <text x="760" y="44" class="mid xs mut">tasks add values · the driver reads the total</text>
+          <g data-c="2:a-run;3:">
+            <rect x="540" y="58" width="130" height="44" rx="8" class="bx-blue"/><text x="605" y="86" class="mid mono">+1</text>
+            <rect x="695" y="58" width="130" height="44" rx="8" class="bx-blue"/><text x="760" y="86" class="mid mono">+3</text>
+            <rect x="850" y="58" width="130" height="44" rx="8" class="bx-blue"/><text x="915" y="86" class="mid mono">+2</text>
+          </g>
+          <text x="760" y="124" class="mid xs mut">tasks on many executors</text>
+          <g data-in="3">
+            <path d="M620 104L730 180" class="ln orange" marker-end="url(#ah-orange)"/>
+            <path d="M760 130V180" class="ln orange" marker-end="url(#ah-orange)"/>
+            <path d="M900 104L790 180" class="ln orange" marker-end="url(#ah-orange)"/>
+          </g>
+          <rect x="660" y="186" width="200" height="76" rx="10" class="bx-purple"/>
+          <text x="760" y="214" class="mid sm b">Driver</text>
+          <text x="760" y="242" class="mid mono" data-out="3">bad.value → 0</text>
+          <text x="760" y="242" class="mid mono b" data-in="3" style="--od:1.6s">bad.value → 6</text>
+        </g>
+        <circle cx="240" cy="110" r="10" class="pk f-purple" style="--tx:-150px;--ty:118px" data-c="1:a-trip;2:"/>
+        <circle cx="240" cy="110" r="10" class="pk f-purple" style="--tx:0px;--ty:118px;--dl:.15s" data-c="1:a-trip;2:"/>
+        <circle cx="240" cy="110" r="10" class="pk f-purple" style="--tx:150px;--ty:118px;--dl:.3s" data-c="1:a-trip;2:"/>
+        <circle cx="605" cy="80" r="10" class="pk f-orange" style="--tx:130px;--ty:130px" data-c="3:a-trip"/>
+        <circle cx="760" cy="80" r="10" class="pk f-orange" style="--tx:0px;--ty:130px;--dl:.2s" data-c="3:a-trip"/>
+        <circle cx="915" cy="80" r="10" class="pk f-orange" style="--tx:-130px;--ty:130px;--dl:.4s" data-c="3:a-trip"/>
       </svg>
+      <ol class="anim-steps">
+        <li><b>Broadcast variable</b>: the driver has a lookup value, for example a dictionary of rates.</li>
+        <li>Each executor gets one read-only copy. Tasks read it with <code>rates.value</code>. Spark does not send it with each task.</li>
+        <li><b>Accumulator</b>: each task adds to the counter, for example 1 for each bad record. Tasks cannot read the total.</li>
+        <li>Spark sends the task updates to the driver. Only the driver reads the total: 1 + 3 + 2 = 6.</li>
+      </ol>
       <figcaption>Purple: data goes out one time. Orange: counts come back to the driver.</figcaption>
     </figure>
     <pre class="code" data-lang="python">sc = spark.sparkContext                             # Spark Classic only
@@ -2079,34 +2492,49 @@ rows = words_df.rdd                                  # DataFrame to RDD of Row o
       <div class="w how"><p>Read with <code>spark.readStream</code>, transform as usual, and write with <code>writeStream</code> … <code>start()</code>. Always give a checkpoint location.</p></div>
       <div class="w benefit"><p>One API for batch and stream. After a failure, the query continues from its checkpoint. A replayable source and an idempotent sink give exactly-once results.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 300" role="img" aria-label="A stream is an input table that grows at each trigger. The same query runs on it and updates a result table.">
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 300" role="img" aria-label="Animation: at each trigger, new rows arrive in the input table, and Spark updates the result table">
         <path d="M150 22H980" class="ln gray" marker-end="url(#ah-gray)"/>
         <text x="150" y="16" class="xs mut">time</text>
         <text x="20" y="100" class="sm b tx-blue">Input table</text><text x="20" y="120" class="xs mut">grows all the time</text>
         <text x="20" y="214" class="sm b tx-green">Result table</text><text x="20" y="234" class="xs mut">updated at each trigger</text>
-        <text x="280" y="46" class="mid sm b">Trigger 1</text>
-        <rect x="190" y="56" width="180" height="20" rx="4" class="bx-blue"/><text x="280" y="71" class="mid xs">cat</text>
-        <rect x="190" y="78" width="180" height="20" rx="4" class="bx-blue"/><text x="280" y="93" class="mid xs">dog</text>
-        <text x="570" y="46" class="mid sm b">Trigger 2</text>
-        <rect x="480" y="56" width="180" height="20" rx="4" class="bx-gray"/><text x="570" y="71" class="mid xs">cat</text>
-        <rect x="480" y="78" width="180" height="20" rx="4" class="bx-gray"/><text x="570" y="93" class="mid xs">dog</text>
-        <rect x="480" y="100" width="180" height="20" rx="4" class="bx-blue"/><text x="570" y="115" class="mid xs">cat</text>
-        <text x="860" y="46" class="mid sm b">Trigger 3</text>
-        <rect x="770" y="56" width="180" height="20" rx="4" class="bx-gray"/><text x="860" y="71" class="mid xs">cat</text>
-        <rect x="770" y="78" width="180" height="20" rx="4" class="bx-gray"/><text x="860" y="93" class="mid xs">dog</text>
-        <rect x="770" y="100" width="180" height="20" rx="4" class="bx-gray"/><text x="860" y="115" class="mid xs">cat</text>
-        <rect x="770" y="122" width="180" height="20" rx="4" class="bx-blue"/><text x="860" y="137" class="mid xs">owl</text>
-        <path d="M280 102V186" class="ln blue" marker-end="url(#ah-blue)"/>
-        <path d="M570 124V186" class="ln blue" marker-end="url(#ah-blue)"/>
-        <path d="M860 146V186" class="ln blue" marker-end="url(#ah-blue)"/>
-        <text x="290" y="160" class="xs tx-blue">groupBy("word").count()</text>
-        <rect x="190" y="190" width="180" height="56" rx="8" class="bx-green"/><text x="280" y="212" class="mid xs mono">cat 1</text><text x="280" y="234" class="mid xs mono">dog 1</text>
-        <rect x="480" y="190" width="180" height="56" rx="8" class="bx-green"/><text x="570" y="212" class="mid xs mono b">cat 2</text><text x="570" y="234" class="mid xs mono">dog 1</text>
-        <rect x="770" y="190" width="180" height="78" rx="8" class="bx-green"/><text x="860" y="212" class="mid xs mono">cat 2</text><text x="860" y="234" class="mid xs mono">dog 1</text><text x="860" y="256" class="mid xs mono b">owl 1</text>
+        <text x="280" y="46" class="mid sm b" data-c="0:a-dim;1:a-cur;2:">Trigger 1</text>
+        <text x="570" y="46" class="mid sm b" data-c="0:a-dim;2:a-cur;3:">Trigger 2</text>
+        <text x="860" y="46" class="mid sm b" data-c="0:a-dim;3:a-cur">Trigger 3</text>
+        <g data-in="1" data-m="0:0,-18;1:0,0">
+          <rect x="190" y="56" width="180" height="20" rx="4" class="bx-blue"/><text x="280" y="71" class="mid xs">cat</text>
+          <rect x="190" y="78" width="180" height="20" rx="4" class="bx-blue"/><text x="280" y="93" class="mid xs">dog</text>
+        </g>
+        <g data-in="2">
+          <rect x="480" y="56" width="180" height="20" rx="4" class="bx-gray"/><text x="570" y="71" class="mid xs">cat</text>
+          <rect x="480" y="78" width="180" height="20" rx="4" class="bx-gray"/><text x="570" y="93" class="mid xs">dog</text>
+        </g>
+        <g data-in="2" data-m="0:0,-18;2:0,0" style="--dl:.3s;--od:.3s"><rect x="480" y="100" width="180" height="20" rx="4" class="bx-blue"/><text x="570" y="115" class="mid xs">cat</text></g>
+        <g data-in="3">
+          <rect x="770" y="56" width="180" height="20" rx="4" class="bx-gray"/><text x="860" y="71" class="mid xs">cat</text>
+          <rect x="770" y="78" width="180" height="20" rx="4" class="bx-gray"/><text x="860" y="93" class="mid xs">dog</text>
+          <rect x="770" y="100" width="180" height="20" rx="4" class="bx-gray"/><text x="860" y="115" class="mid xs">cat</text>
+        </g>
+        <g data-in="3" data-m="0:0,-18;3:0,0" style="--dl:.3s;--od:.3s"><rect x="770" y="122" width="180" height="20" rx="4" class="bx-blue"/><text x="860" y="137" class="mid xs">owl</text></g>
+        <path d="M280 102V186" class="ln blue" marker-end="url(#ah-blue)" data-in="1" style="--od:.6s"/>
+        <path d="M570 124V186" class="ln blue" marker-end="url(#ah-blue)" data-in="2" style="--od:.6s"/>
+        <path d="M860 146V186" class="ln blue" marker-end="url(#ah-blue)" data-in="3" style="--od:.6s"/>
+        <text x="290" y="160" class="xs tx-blue" data-in="1" style="--od:.6s">groupBy("word").count()</text>
+        <g data-in="1" style="--od:1.6s"><rect x="190" y="190" width="180" height="56" rx="8" class="bx-green"/><text x="280" y="212" class="mid xs mono">cat 1</text><text x="280" y="234" class="mid xs mono">dog 1</text></g>
+        <g data-in="2" style="--od:1.6s"><rect x="480" y="190" width="180" height="56" rx="8" class="bx-green"/><text x="570" y="212" class="mid xs mono b">cat 2</text><text x="570" y="234" class="mid xs mono">dog 1</text></g>
+        <g data-in="3" style="--od:1.6s"><rect x="770" y="190" width="180" height="78" rx="8" class="bx-green"/><text x="860" y="212" class="mid xs mono">cat 2</text><text x="860" y="234" class="mid xs mono">dog 1</text><text x="860" y="256" class="mid xs mono b">owl 1</text></g>
+        <circle cx="280" cy="104" r="8" class="pk f-blue" style="--tx:0px;--ty:84px;--dl:.6s" data-c="1:a-trip;2:"/>
+        <circle cx="570" cy="126" r="8" class="pk f-blue" style="--tx:0px;--ty:62px;--dl:.6s" data-c="2:a-trip;3:"/>
+        <circle cx="860" cy="148" r="8" class="pk f-blue" style="--tx:0px;--ty:40px;--dl:.6s" data-c="3:a-trip"/>
         <text x="500" y="292" class="mid sm mut">Blue rows are new in this trigger. Spark keeps the counts (state) between triggers.</text>
       </svg>
-      <figcaption>A stream is a table that never stops growing. Spark runs your query on the new rows only and updates the result.</figcaption>
+      <ol class="anim-steps">
+        <li>A stream is an input table that never stops growing. A <b>trigger</b> is a time when Spark checks for new rows and processes them.</li>
+        <li>Trigger 1: two rows arrive. Spark runs the query and makes the result: cat 1, dog 1.</li>
+        <li>Trigger 2: one new row, <i>cat</i>. Spark processes only this row and updates the count: cat 2.</li>
+        <li>Trigger 3: a new word, <i>owl</i>. The result gets a new row: owl 1.</li>
+      </ol>
+      <figcaption>The boxes show the full result table. The output mode controls which rows Spark writes to the sink. For this query, use update or complete mode.</figcaption>
     </figure>
     <h3 class="sub">Output Modes</h3>
     <div class="keyrow"><span><i class="blk old"></i> not written in this trigger</span><span><i class="blk new"></i> written to the sink</span></div>
@@ -2206,23 +2634,56 @@ orders.writeStream.foreachBatch(write_batch) \
       <figcaption>Orange dots are events. A gap of 5 minutes with no event ends a session. With sliding windows, one row can be in two windows.</figcaption>
     </figure>
     <h3 class="sub">Watermark</h3>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 236" role="img" aria-label="Max event time 12:14 minus 10 minutes gives watermark 12:04. A late row at 12:09 is counted. A row at 12:02 can be dropped.">
-        <rect x="60" y="60" width="200" height="90" class="f-red" opacity=".14"/>
-        <rect x="260" y="60" width="400" height="90" class="f-green" opacity=".14"/>
-        <path d="M60 150H960" class="ln gray" marker-end="url(#ah-gray)"/>
-        <text x="960" y="174" class="end xs mut">event time</text>
-        <path d="M260 40V160" class="ln purple thick"/>
-        <text x="260" y="30" class="mid sm b tx-purple">watermark 12:04</text>
-        <path d="M660 40V160" class="ln orange thick"/>
-        <text x="660" y="30" class="mid sm b tx-orange">max event time 12:14</text>
-        <path d="M640 80H280" class="ln purple dash" marker-end="url(#ah-purple)"/>
-        <text x="460" y="74" class="mid xs b tx-purple">12:14 − 10 minutes</text>
-        <circle cx="180" cy="120" r="8" class="f-red"/><text x="160" y="196" class="mid xs b tx-red">row 12:02 arrives late</text><text x="160" y="214" class="mid xs tx-red">older than the watermark: Spark can drop it</text>
-        <circle cx="460" cy="120" r="8" class="f-green"/><text x="460" y="196" class="mid xs b tx-green">row 12:09 arrives late</text><text x="460" y="214" class="mid xs tx-green">newer than the watermark: Spark counts it</text>
-        <text x="830" y="110" class="mid xs mut">new rows</text><text x="830" y="128" class="mid xs mut">come from here</text>
-        <text x="100" y="172" class="mid xs mut">12:00</text><text x="660" y="172" class="mid xs mut">12:14</text>
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 232" role="img" aria-label="Animation: the watermark follows the max event time by 10 minutes. A late row is counted while its window ends after the watermark. When the watermark passes the end of a window, the window is final, and Spark drops later rows for that window.">
+        <defs><clipPath id="wmClip"><rect x="80" y="60" width="900" height="130"/></clipPath></defs>
+        <g clip-path="url(#wmClip)">
+          <g data-m="1:160,0;3:440,0" style="--dl:.8s">
+            <rect x="-900" y="70" width="1000" height="106" class="f-red" opacity=".12"/>
+            <rect x="100" y="70" width="400" height="106" class="f-green" opacity=".12"/>
+          </g>
+        </g>
+        <rect x="100" y="114" width="400" height="30" rx="6" class="bx-blue" data-c="3:a-bxgreen"/>
+        <text x="400" y="134" class="mid xs" data-out="2">12:00–12:10 · 2 rows</text>
+        <text x="400" y="134" class="mid xs b" data-in="2" data-out="3" style="--od:1.2s">12:00–12:10 · 3 rows</text>
+        <text x="290" y="134" class="mid xs b tx-green" data-in="3" style="--od:1.4s">12:00–12:10 · final: written, state deleted</text>
+        <rect x="500" y="114" width="400" height="30" rx="6" class="bx-blue"/>
+        <text x="800" y="134" class="mid xs" data-out="1">12:10–12:20 · 1 row</text>
+        <text x="800" y="134" class="mid xs b" data-in="1" style="--od:1.2s">12:10–12:20 · 2 rows</text>
+        <path d="M80 170H960" class="ln gray" marker-end="url(#ah-gray)"/>
+        <text x="960" y="214" class="end xs mut">event time</text>
+        <text x="100" y="192" class="mid xs mut">12:00</text><text x="300" y="192" class="mid xs mut">12:05</text><text x="500" y="192" class="mid xs mut">12:10</text><text x="700" y="192" class="mid xs mut">12:15</text><text x="900" y="192" class="mid xs mut">12:20</text>
+        <circle cx="220" cy="158" r="7" class="f-orange"/>
+        <circle cx="380" cy="158" r="7" class="f-orange"/>
+        <circle cx="500" cy="158" r="7" class="f-orange"/>
+        <circle cx="660" cy="158" r="7" class="f-orange" data-in="1" data-m="0:0,-50;1:0,0"/>
+        <circle cx="460" cy="158" r="8" class="f-green" data-in="2" data-m="0:0,-50;2:0,0"/>
+        <text x="460" y="214" class="mid xs b tx-green" data-in="2" style="--od:1s">12:09 arrives late: counted</text>
+        <circle cx="260" cy="158" r="8" class="f-red" data-in="4" data-m="0:0,-50;4:0,0"/>
+        <text x="260" y="214" class="mid xs b tx-red" data-in="4" style="--od:1s">12:04 arrives late: dropped</text>
+        <circle cx="940" cy="158" r="7" class="f-orange" data-in="3" data-m="0:0,-50;3:0,0"/>
+        <g data-m="1:160,0;3:440,0" style="--dl:.8s">
+          <path d="M500 46V176" class="ln orange thick"/>
+          <text x="504" y="38" class="end sm b tx-orange" data-out="1">max event time 12:10</text>
+          <text x="504" y="38" class="end sm b tx-orange" data-in="1" data-out="3">max event time 12:14</text>
+          <text x="504" y="38" class="end sm b tx-orange" data-in="3">max event time 12:21</text>
+        </g>
+        <g data-m="1:160,0;3:440,0" style="--dl:.8s">
+          <path d="M100 68V176" class="ln purple thick"/>
+          <text x="96" y="62" class="sm b tx-purple" data-out="1">watermark 12:00</text>
+          <text x="96" y="62" class="sm b tx-purple" data-in="1" data-out="3">watermark 12:04</text>
+          <text x="96" y="62" class="sm b tx-purple" data-in="3">watermark 12:11</text>
+          <path d="M486 94H114" class="ln purple dash" marker-end="url(#ah-purple)"/>
+          <text x="300" y="88" class="mid xs b tx-purple">− 10 minutes</text>
+        </g>
       </svg>
+      <ol class="anim-steps">
+        <li>Rows arrive with their own event time. The largest event time is 12:10. The watermark is 10 minutes earlier: 12:00.</li>
+        <li>A row with 12:14 arrives. The max event time moves to 12:14. At the end of the trigger, the watermark moves to 12:04.</li>
+        <li>A row with 12:09 arrives late. Its window 12:00–12:10 ends after the watermark (12:04), so Spark still counts the row.</li>
+        <li>A row with 12:21 arrives. The watermark moves to 12:11, past the end of 12:00–12:10. That window is final. In append mode, Spark writes it and deletes its state.</li>
+        <li>A row with 12:04 arrives. Its window is already final, so Spark drops the row.</li>
+      </ol>
       <figcaption>Watermark = the largest event time seen − the delay. Spark keeps the state of a window until the watermark passes its end.</figcaption>
     </figure>
     <pre class="code" data-lang="python"># clicks: a streaming DataFrame with the columns ts, word, and event_id
@@ -2251,8 +2712,8 @@ dedup = (clicks.withWatermark("ts", "1 hour")
       <div class="w how"><p>Put the stages in a <code>Pipeline</code>. Call <code>fit()</code> on training data to get a <code>PipelineModel</code>. Call <code>transform()</code> to make predictions.</p></div>
       <div class="w benefit"><p>The same feature steps run in training and in prediction. You can save the full pipeline and load it in a different job.</p></div>
     </div>
-    <figure class="viz">
-      <svg class="d" viewBox="0 0 1000 330" role="img" aria-label="A Pipeline of estimators and transformers. fit returns a PipelineModel that has only transformers.">
+    <figure class="viz anim">
+      <svg class="d" viewBox="0 0 1000 330" role="img" aria-label="Animation: fit sends training data through the pipeline stages. Each Estimator becomes a Model. The PipelineModel then transforms new data into predictions.">
         <rect x="145" y="22" width="700" height="108" rx="12" class="bx-gray" style="stroke-dasharray:6 5"/>
         <text x="160" y="42" class="xs b mut">Pipeline (stages)</text>
         <rect x="10" y="56" width="120" height="58" rx="8" class="bx-yellow"/><text x="70" y="81" class="mid sm b">train</text><text x="70" y="101" class="mid xs">DataFrame</text>
@@ -2260,30 +2721,37 @@ dedup = (clicks.withWatermark("ts", "1 hour")
         <rect x="335" y="56" width="150" height="58" rx="8" class="bx-red"/><text x="410" y="81" class="mid sm b">OneHotEncoder</text><text x="410" y="101" class="mid xs tx-red">Estimator</text>
         <rect x="510" y="56" width="150" height="58" rx="8" class="bx-blue"/><text x="585" y="81" class="mid sm b">VectorAssembler</text><text x="585" y="101" class="mid xs tx-blue">Transformer</text>
         <rect x="685" y="56" width="150" height="58" rx="8" class="bx-red"/><text x="760" y="81" class="mid xs b">LogisticRegression</text><text x="760" y="101" class="mid xs tx-red">Estimator</text>
-        <path d="M130 85H158" class="ln gray" marker-end="url(#ah-gray)"/>
-        <path d="M310 85H333" class="ln gray" marker-end="url(#ah-gray)"/>
-        <path d="M485 85H508" class="ln gray" marker-end="url(#ah-gray)"/>
-        <path d="M660 85H683" class="ln gray" marker-end="url(#ah-gray)"/>
-        <rect x="870" y="56" width="120" height="58" rx="8" class="bx-orange"/><text x="930" y="90" class="mid sm b mono">.fit()</text>
+        <path d="M130 85H158" class="ln gray" marker-end="url(#ah-gray)"/><path d="M310 85H333" class="ln gray" marker-end="url(#ah-gray)"/><path d="M485 85H508" class="ln gray" marker-end="url(#ah-gray)"/><path d="M660 85H683" class="ln gray" marker-end="url(#ah-gray)"/>
+        <rect x="870" y="56" width="120" height="58" rx="8" class="bx-orange" data-c="1:a-cur;2:"/><text x="930" y="90" class="mid sm b mono">.fit()</text>
         <path d="M845 85H868" class="ln orange" marker-end="url(#ah-orange)"/>
-        <path d="M910 116L836 178" class="ln orange" marker-end="url(#ah-orange)"/>
-        <text x="900" y="160" class="xs b tx-orange">returns</text>
-        <rect x="145" y="182" width="700" height="108" rx="12" class="bx-gray" style="stroke-dasharray:6 5"/>
-        <text x="160" y="202" class="xs b mut">PipelineModel (only Transformers)</text>
-        <rect x="10" y="216" width="120" height="58" rx="8" class="bx-yellow"/><text x="70" y="241" class="mid sm b">new data</text><text x="70" y="261" class="mid xs">DataFrame</text>
-        <rect x="160" y="216" width="150" height="58" rx="8" class="bx-blue"/><text x="235" y="241" class="mid xs b">StringIndexerModel</text><text x="235" y="261" class="mid xs tx-blue">Transformer</text>
-        <rect x="335" y="216" width="150" height="58" rx="8" class="bx-blue"/><text x="410" y="241" class="mid xs b">OneHotEncoderModel</text><text x="410" y="261" class="mid xs tx-blue">Transformer</text>
-        <rect x="510" y="216" width="150" height="58" rx="8" class="bx-blue"/><text x="585" y="241" class="mid sm b">VectorAssembler</text><text x="585" y="261" class="mid xs tx-blue">Transformer</text>
-        <rect x="685" y="216" width="150" height="58" rx="8" class="bx-blue"/><text x="760" y="241" class="mid xs b">LogisticRegr.Model</text><text x="760" y="261" class="mid xs tx-blue">Transformer</text>
-        <path d="M130 245H158" class="ln gray" marker-end="url(#ah-gray)"/>
-        <path d="M310 245H333" class="ln gray" marker-end="url(#ah-gray)"/>
-        <path d="M485 245H508" class="ln gray" marker-end="url(#ah-gray)"/>
-        <path d="M660 245H683" class="ln gray" marker-end="url(#ah-gray)"/>
-        <path d="M835 245H868" class="ln green" marker-end="url(#ah-green)"/>
-        <rect x="870" y="216" width="120" height="58" rx="8" class="bx-green"/><text x="930" y="241" class="mid sm b">predictions</text><text x="930" y="261" class="mid xs mono">.transform()</text>
+        <g data-in="2"><path d="M910 116L850 176" class="ln orange" marker-end="url(#ah-orange)"/><text x="900" y="160" class="xs b tx-orange">returns</text></g>
+        <g data-in="2" style="--od:.9s"><rect x="145" y="182" width="700" height="108" rx="12" class="bx-gray" style="stroke-dasharray:6 5"/>
+        <text x="160" y="202" class="xs b mut">PipelineModel (only Transformers)</text></g>
+        <g data-m="2:0,160" style="--dl:0.00s"><rect x="160" y="56" width="150" height="58" rx="8" class="bx-red" data-c="2:a-bxblue" style="--cd:0.90s"/><text x="235" y="81" class="mid sm b" data-out="2">StringIndexer</text><text x="235" y="81" class="mid xs b" data-in="2" style="--od:0.90s">StringIndexerModel</text><text x="235" y="101" class="mid xs tx-red" data-out="2">Estimator</text><text x="235" y="101" class="mid xs tx-blue" data-in="2" style="--od:0.90s">Transformer</text></g>
+        <g data-m="2:0,160" style="--dl:0.12s"><rect x="335" y="56" width="150" height="58" rx="8" class="bx-red" data-c="2:a-bxblue" style="--cd:1.02s"/><text x="410" y="81" class="mid sm b" data-out="2">OneHotEncoder</text><text x="410" y="81" class="mid xs b" data-in="2" style="--od:1.02s">OneHotEncoderModel</text><text x="410" y="101" class="mid xs tx-red" data-out="2">Estimator</text><text x="410" y="101" class="mid xs tx-blue" data-in="2" style="--od:1.02s">Transformer</text></g>
+        <g data-m="2:0,160" style="--dl:0.24s"><rect x="510" y="56" width="150" height="58" rx="8" class="bx-blue"/><text x="585" y="81" class="mid sm b">VectorAssembler</text><text x="585" y="101" class="mid xs tx-blue">Transformer</text></g>
+        <g data-m="2:0,160" style="--dl:0.36s"><rect x="685" y="56" width="150" height="58" rx="8" class="bx-red" data-c="2:a-bxblue" style="--cd:1.26s"/><text x="760" y="81" class="mid xs b" data-out="2">LogisticRegression</text><text x="760" y="81" class="mid xs b" data-in="2" style="--od:1.26s">LogisticRegr.Model</text><text x="760" y="101" class="mid xs tx-red" data-out="2">Estimator</text><text x="760" y="101" class="mid xs tx-blue" data-in="2" style="--od:1.26s">Transformer</text></g>
+        <g data-in="3">
+          <rect x="10" y="216" width="120" height="58" rx="8" class="bx-yellow"/><text x="70" y="241" class="mid sm b">new data</text><text x="70" y="261" class="mid xs">DataFrame</text>
+          <path d="M130 245H158" class="ln gray" marker-end="url(#ah-gray)"/><path d="M310 245H333" class="ln gray" marker-end="url(#ah-gray)"/><path d="M485 245H508" class="ln gray" marker-end="url(#ah-gray)"/><path d="M660 245H683" class="ln gray" marker-end="url(#ah-gray)"/>
+          <path d="M835 245H868" class="ln green" marker-end="url(#ah-green)"/>
+        </g>
+        <g data-in="3" style="--od:1.6s"><rect x="870" y="216" width="120" height="58" rx="8" class="bx-green"/><text x="930" y="241" class="mid sm b">predictions</text><text x="930" y="261" class="mid xs mono" style="font-size:12.5px">.transform()</text></g>
         <text x="500" y="318" class="mid sm mut">Red = Estimator (has fit). Blue = Transformer (has transform). The colors follow the official MLlib guide.</text>
+        <circle cx="132" cy="85" r="9" class="pk f-yellow" style="--tx:736px;--ty:0px;--dl:0.00s" data-c="1:a-trip;2:"/>
+        <circle cx="132" cy="85" r="9" class="pk f-yellow" style="--tx:736px;--ty:0px;--dl:0.25s" data-c="1:a-trip;2:"/>
+        <circle cx="132" cy="85" r="9" class="pk f-yellow" style="--tx:736px;--ty:0px;--dl:0.50s" data-c="1:a-trip;2:"/>
+        <circle cx="132" cy="245" r="9" class="pk f-green" style="--tx:736px;--ty:0px;--dl:0.00s" data-c="3:a-trip"/>
+        <circle cx="132" cy="245" r="9" class="pk f-green" style="--tx:736px;--ty:0px;--dl:0.25s" data-c="3:a-trip"/>
+        <circle cx="132" cy="245" r="9" class="pk f-green" style="--tx:736px;--ty:0px;--dl:0.50s" data-c="3:a-trip"/>
       </svg>
-      <figcaption>Top: training. Bottom: prediction. <code>fit()</code> changes each Estimator into a Model, which is a Transformer.</figcaption>
+      <ol class="anim-steps">
+        <li>A Pipeline is a list of stages. Red stages are <b>Estimators</b>: they must learn from data first. Blue stages are <b>Transformers</b>: they only change data.</li>
+        <li><code>fit(train)</code>: the training data goes through the stages in order. Each Estimator learns from it, for example the list of cities.</li>
+        <li><code>fit()</code> trains each Estimator and returns a <b>Model</b>, which is a Transformer. The <b>PipelineModel</b> holds these models and the original Transformers.</li>
+        <li><code>transform(new_data)</code>: new rows go through the same steps and get a prediction column.</li>
+      </ol>
+      <figcaption>Top: training. Bottom: prediction. <code>fit()</code> does not change the Estimators. It returns new Model objects.</figcaption>
     </figure>
     <div class="grid2">
       <div class="card c-blue"><h4>Classification</h4><div class="chips"><span class="chip c-blue">LogisticRegression</span><span class="chip c-blue">DecisionTreeClassifier</span><span class="chip c-blue">RandomForestClassifier</span><span class="chip c-blue">GBTClassifier</span><span class="chip c-blue">LinearSVC</span><span class="chip c-blue">NaiveBayes</span></div></div>
@@ -3089,7 +3557,17 @@ spark-pipelines run                       # run the pipeline</pre>
     }
     $('#lzNext').addEventListener('click', function () { if (k < max) { k++; render(); } });
     $('#lzPrev').addEventListener('click', function () { if (k > 0) { k--; render(); } });
-    $('#lzReset').addEventListener('click', function () { k = 0; render(); });
+    $('#lzReset').addEventListener('click', function () { stopLz(); k = 0; render(); });
+    var lzTimer = null, lzBtn = $('#lzPlay');
+    function stopLz() { clearInterval(lzTimer); lzTimer = null; lzBtn.textContent = '▶ Play'; }
+    lzBtn.addEventListener('click', function () {
+      if (lzTimer) { stopLz(); return; }
+      if (k === max) { k = 0; render(); }
+      lzBtn.textContent = '❚❚ Pause';
+      lzTimer = setInterval(function () { if (k < max) { k++; render(); } if (k === max) stopLz(); }, 3400);
+    });
+    $('#lzNext').addEventListener('click', stopLz);
+    $('#lzPrev').addEventListener('click', stopLz);
     render();
   })();
 
@@ -3149,6 +3627,134 @@ spark-pipelines run                       # run the pipeline</pre>
     $$('#wxBtns button').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-f')); }); });
     show('row_number');
   })();
+  /* ---------- Step animations ---------- */
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function keys(v) {
+      return v.split(';').map(function (p) { var i = p.indexOf(':'); return [+p.slice(0, i), p.slice(i + 1).trim()]; });
+    }
+    $$('figure.anim').forEach(function (fig) {
+      var list = $('.anim-steps', fig);
+      var texts = list ? $$('li', list).map(function (li) { return li.innerHTML; }) : [];
+      var N = texts.length;
+      if (!N) return;
+      var els = $$('[data-in],[data-out],[data-m],[data-c]', fig).map(function (e) {
+        return {
+          e: e,
+          i: e.hasAttribute('data-in') ? +e.getAttribute('data-in') : -1,
+          o: e.hasAttribute('data-out') ? +e.getAttribute('data-out') : 1e9,
+          m: e.hasAttribute('data-m') ? keys(e.getAttribute('data-m')) : null,
+          c: e.hasAttribute('data-c') ? keys(e.getAttribute('data-c')) : null
+        };
+      });
+      var ui = document.createElement('div'); ui.className = 'anim-ui';
+      var cap = document.createElement('div'); cap.className = 'anim-cap';
+      var caps = texts.map(function (t, i) {
+        var d = document.createElement('div');
+        d.innerHTML = '<span class="n">' + (i + 1) + '</span><span>' + t + '</span>';
+        cap.appendChild(d); return d;
+      });
+      var live = document.createElement('span'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite');
+      var ctl = document.createElement('div'); ctl.className = 'anim-ctl';
+      ctl.innerHTML = '<button type="button" class="btn" data-a="prev" aria-label="Previous step">◀</button>' +
+        '<button type="button" class="btn primary play" data-a="play"></button>' +
+        '<button type="button" class="btn" data-a="next" aria-label="Next step">▶</button>' +
+        '<div class="anim-dots" role="group" aria-label="Steps"></div><div class="anim-prog" aria-hidden="true"><i></i></div>';
+      var dotsBox = $('.anim-dots', ctl), bar = $('.anim-prog i', ctl), playBtn = $('[data-a=play]', ctl);
+      var dots = texts.map(function (t, i) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+        b.setAttribute('aria-label', 'Step ' + (i + 1));
+        b.addEventListener('click', function () { userStop(); go(i); });
+        dotsBox.appendChild(b); return b;
+      });
+      ui.appendChild(cap); ui.appendChild(ctl); ui.appendChild(live);
+      var svg = $('svg', fig); svg.parentNode.insertBefore(ui, svg.nextSibling);
+      fig.classList.add('anim-on');
+
+      var s = 0, timer = null, playing = false, started = false, autoPaused = false;
+      function apply() {
+        els.forEach(function (x) {
+          x.e.classList.toggle('a-hide', !(s >= x.i && s < x.o));
+          if (x.m) {
+            var t = '0,0';
+            x.m.forEach(function (k) { if (s >= k[0]) t = k[1]; });
+            var p = t.split(',');
+            x.e.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+          }
+          if (x.c) {
+            var cur = '';
+            x.c.forEach(function (k) {
+              k[1].split(' ').forEach(function (c) { if (c) x.e.classList.remove(c); });
+              if (s >= k[0]) cur = k[1];
+            });
+            cur.split(' ').forEach(function (c) { if (c) x.e.classList.add(c); });
+          }
+        });
+        caps.forEach(function (c, i) { c.classList.toggle('cur', i === s); });
+        dots.forEach(function (d, i) {
+          d.classList.toggle('seen', i < s);
+          if (i === s) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+        });
+        live.textContent = 'Step ' + (s + 1) + ' of ' + N + '. ' + caps[s].textContent.replace(/^\d+/, '');
+        fig.setAttribute('data-step', s);
+        setBtn();
+      }
+      function setBtn() {
+        playBtn.textContent = playing ? '❚❚ Pause' : (s === N - 1 ? '↻ Replay' : '▶ Play');
+        $('[data-a=prev]', ctl).disabled = s === 0;
+        $('[data-a=next]', ctl).disabled = s === N - 1;
+      }
+      function dur() {
+        var len = caps[s].textContent.length;
+        return Math.min(7500, Math.max(3000, 1200 + 48 * len));
+      }
+      function runBar(ms) {
+        bar.style.animation = 'none'; void bar.offsetWidth;
+        bar.style.animation = ms ? 'aprog ' + ms + 'ms linear forwards' : 'none';
+        if (!ms) bar.style.width = '0';
+      }
+      function tick() {
+        clearTimeout(timer);
+        if (!playing) return;
+        var ms = dur(); runBar(ms);
+        timer = setTimeout(function () {
+          if (s < N - 1) { s++; apply(); tick(); } else { stop(); }
+        }, ms);
+      }
+      function play() {
+        if (s >= N - 1) { s = 0; apply(); }
+        playing = true; autoPaused = false; setBtn(); tick();
+      }
+      function stop() { playing = false; clearTimeout(timer); runBar(0); setBtn(); }
+      function userStop() { autoPaused = false; stop(); }
+      function go(i) { s = Math.max(0, Math.min(N - 1, i)); apply(); }
+      ctl.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-a]'); if (!b) return;
+        var a = b.getAttribute('data-a');
+        if (a === 'play') { if (playing) userStop(); else play(); }
+        else { userStop(); go(s + (a === 'next' ? 1 : -1)); }
+      });
+      fig.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          if (!e.target.closest || !e.target.closest('.anim-ctl')) return;
+          e.preventDefault(); userStop(); go(s + (e.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (en) {
+          en.forEach(function (x) {
+            if (x.isIntersecting) {
+              if (!started && !reduce) { started = true; play(); }
+              else if (autoPaused) { play(); }
+            } else if (playing) { stop(); autoPaused = true; }
+          });
+        }, { threshold: 0.55 }).observe(svg);
+      }
+      fig._anim = { go: function (i) { userStop(); go(i); }, steps: N, play: play };
+      apply();
+    });
+  })();
+
 })();
 </script>
 </body>
